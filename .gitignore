@@ -1,0 +1,57 @@
+# Secrets - never commit
+kaggle.json
+.kaggle/
+.env
+.env.*
+
+# Dataset and competition files (not redistributed; see README "Data")
+data/
+UAV_dataset/
+/sample_submission.csv
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Model weights and caches
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+checkpoints/
+weights/
+.cache/
+
+# Raw run outputs (text logs in logs/ and figures in fig/ are tracked)
+runs/
+wandb/
+lightning_logs/
+outputs/
+
+# Submission files (large RLE CSVs) and frozen submission snapshots (weights + CSV)
+/submissions/
+submission*.csv
+/releases/
+/dist/
+
+# LaTeX build products (paper/main.pdf is tracked)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Python / Jupyter / editors
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+.idea/
+.DS_Store

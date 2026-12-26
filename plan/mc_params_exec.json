@@ -1,0 +1,80 @@
+{
+ "_comment": "2026-12-06 17:40 (after B11 and submission S4). 'measured' = from this repo's logs; 'assumed' = judgement, kept wide.",
+ "v_now": [
+  "normal",
+  0.8177,
+  0.002
+ ],
+ "_v_now": "measured: B11 (ViT-L 80 epochs + 1.5x fine-tune) with flip + multi-scale TTA + min-area, fold 4 (logs/infer_vitl_e80_s15ft_ms_f4.log); this exact model scored 0.78181 on the public LB (S4).",
+ "gains": {
+  "random_zoom_augmentation": {
+   "dist": [
+    "tri",
+    -0.003,
+    0.003,
+    0.012
+   ],
+   "basis": "assumed: train-view 0.853 vs validation 0.799 suggests room for regularisation; ViT-B 80-epoch test queued"
+  },
+  "even_longer_schedule": {
+   "dist": [
+    "tri",
+    0.0,
+    0.002,
+    0.007
+   ],
+   "basis": "measured: ViT-L validation curve is flat after epoch 60 of 80; ViT-B 160 epochs queued"
+  },
+  "stronger_ensemble": {
+   "dist": [
+    "tri",
+    0.0,
+    0.004,
+    0.009
+   ],
+   "basis": "measured: members weaker by >0.01 give +0.000; two models of equal strength gave +0.003 (B9+B10) and +0.007 (B6+B7). Needs a second model as strong as B11 (not trained yet)"
+  },
+  "train_on_all_4000": {
+   "dist": [
+    "tri",
+    0.0,
+    0.005,
+    0.012
+   ],
+   "basis": "assumed: 25% more views of the same scenes; cannot be seen on the validation fold",
+   "on": "lb"
+  },
+  "pseudo_labels": {
+   "dist": [
+    "tri",
+    0.0,
+    0.008,
+    0.025
+   ],
+   "basis": "assumed, not measured; off by default (uses unlabeled test images)",
+   "on": "lb"
+  }
+ },
+ "gap": [
+  "normal",
+  -0.0365,
+  0.005
+ ],
+ "_gap": "measured twice: S1 0.749 -> 0.7097 (-0.039), S4 0.8177 -> 0.7818 (-0.036).",
+ "lb_sampling_sd": 0.003,
+ "leader": 0.7557,
+ "thresholds": [
+  0.9,
+  0.85,
+  0.8,
+  0.79,
+  0.7818
+ ],
+ "overlap": [
+  "tri",
+  0.55,
+  0.8,
+  1.0
+ ],
+ "_overlap": "assumed: fraction of the summed validation gains that survives when they are combined"
+}

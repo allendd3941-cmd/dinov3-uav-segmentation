@@ -1,0 +1,12 @@
+# Python 3.12, CUDA 13.2 (RTX 5090 32 GB).  Versions are the ones the results were produced with.
+# Install PyTorch from the matching CUDA wheel index first, then:  pip install -r requirements.txt
+torch==2.15.0
+torchvision==0.29.2
+timm==1.0.31                     # DINOv3 ViT backbones and pretrained weights
+transformers==5.25.1             # Depth Anything V2 (monocular depth for the dust / fog augmentation)
+numpy==2.5.4
+opencv-python-headless==5.1.0.95
+pandas==3.1.2
+matplotlib==3.11.2
+scikit-learn==1.9.1              # one analysis script (code/analysis)
+pytest                           # tests/

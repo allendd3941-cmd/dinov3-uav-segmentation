@@ -1,0 +1,92 @@
+{
+ "_note": "MEASURED entries come from the CPU probes (docs/experiments.md, re-weighted to the training-set class composition by code/analysis/reweight_study.py); ASSUMED entries are judgement and are varied in the pessimistic / optimistic files.",
+ "p_present": {
+  "dist": "normal",
+  "mean": 0.736,
+  "sd": 0.02,
+  "_src": "MEASURED 0.736 on 4000 training images; sd = spread between flight segments for 1000 test images"
+ },
+ "X_L": {
+  "dist": "normal",
+  "mean": 0.741,
+  "sd": 0.008,
+  "_src": "MEASURED: 8x8-cell majority labels + 0.48M network, 12000 iterations (3.6 epochs; the small network has saturated): 0.740 with cross-entropy, 0.742 with cross-entropy + Lovasz"
+ },
+ "X_U": {
+  "dist": "uniform",
+  "lo": 0.852,
+  "hi": 0.902,
+  "_src": "MEASURED 0.852 (probe P4, 2000 iterations) + ASSUMED head-room 0..0.05 for longer training"
+ },
+ "shift_seen": {
+  "dist": "normal",
+  "mean": -0.005,
+  "sd": 0.008,
+  "_src": "ASSUMED: seen-weather test images are as close to train as train is to itself (measured), small penalty kept"
+ },
+ "split": {
+  "random": 0.5,
+  "tail_private": 0.4,
+  "head_private": 0.1
+ },
+ "public_sampling_sd": 0.003,
+ "metric": {
+  "p_per_image": 0.9,
+  "alt_uplift": {
+   "dist": "uniform",
+   "lo": 0.04,
+   "hi": 0.1
+  }
+ },
+ "_plan": "v3 with optimistic assumptions",
+ "psi": {
+  "dist": "beta",
+  "a": 3.5,
+  "b": 2.5,
+  "_src": "ASSUMED: share of the X_L..X_U gap closed by a pretrained full-resolution model trained ~150 epochs"
+ },
+ "c_sem": {
+  "dist": "tri",
+  "lo": 0.03,
+  "mode": 0.06,
+  "hi": 0.12,
+  "_src": "MEASURED on CPU: end-to-end X = 0.74 - 0.65 * (1 - validation cell mIoU of the semantic stage) (three points: ResNet34 0.585 -> 0.47, DINOv2 ViT-S 0.663 -> 0.52, perfect 1.0 -> 0.74). ASSUMED validation cell mIoU of a GPU-grade semantic stage: 0.82 / 0.91 / 0.95 (low / mode / high)"
+ },
+ "d_ens": {
+  "dist": "tri",
+  "lo": 0.0,
+  "mode": 0.01,
+  "hi": 0.025,
+  "_src": "ASSUMED (typical ensemble / TTA gains); the CPU ensemble test showed no gain"
+ },
+ "FA": {
+  "dist": "tri",
+  "lo": 0.015,
+  "mode": 0.035,
+  "hi": 0.06,
+  "_src": "MEASURED after decoding: 0.015-0.027 on oracle-semantics probes, 0.041 on the real end-to-end pipeline"
+ },
+ "P_dust": {
+  "dist": "tri",
+  "lo": 0.01,
+  "mode": 0.03,
+  "hi": 0.1,
+  "_src": "MEASURED -2.8% relative on synthetic dust after haze training, widened for synthetic-vs-real mismatch"
+ },
+ "P_fog": {
+  "dist": "tri",
+  "lo": 0.02,
+  "mode": 0.06,
+  "hi": 0.18,
+  "_src": "MEASURED -5.8% relative on synthetic fog after haze training, widened"
+ },
+ "execution": {
+  "p_fail": 0.05,
+  "fail_drop": {
+   "dist": "tri",
+   "lo": 0.01,
+   "mode": 0.03,
+   "hi": 0.08
+  }
+ }
+}
