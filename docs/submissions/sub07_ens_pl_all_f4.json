@@ -1,0 +1,123 @@
+{
+ "csv": "submissions/sub07_ens_pl_all_f4.csv",
+ "sha256": "3c2f8f6d9b17ed6841f7700e8533e066175e517c66029a98e369177cdeb11e13",
+ "created": "2026-12-07 13:57:46",
+ "git_commit": "8747c5c730f6c524c5f33b2b99495861ee92b027",
+ "command": "python code/infer.py --ckpts runs/vitl_pl_all/ckpt.pt runs/vitl_pl1_f4/ckpt.pt --vit-scales 1,1.15,1.3 1,1.15,1.3 --eiou-gate runs/vitl_pl1_ms_f4/eiou_gate.json --out runs/sub07_ens_pl_all_f4/masks --csv submissions/sub07_ens_pl_all_f4.csv --batch 1",
+ "flip_tta": true,
+ "vit_scale_factors": [
+  [
+   1.0,
+   1.15,
+   1.3
+  ],
+  [
+   1.0,
+   1.15,
+   1.3
+  ]
+ ],
+ "weights": [
+  1.0,
+  1.0
+ ],
+ "min_area": null,
+ "eiou_gate": [
+  0,
+  0,
+  3,
+  3,
+  6,
+  3,
+  3,
+  12,
+  3,
+  3,
+  3,
+  3,
+  6,
+  3,
+  3,
+  3
+ ],
+ "models": [
+  {
+   "ckpt": "runs/vitl_pl_all/ckpt.pt",
+   "train_args": {
+    "name": "vitl_pl_all",
+    "backbone": "vit_large_patch16_dinov3.lvd1689m",
+    "fold": -1,
+    "epochs": 6,
+    "batch": 8,
+    "lr": 0.00025,
+    "enc_lr": 1.5e-05,
+    "layer_decay": 0.9,
+    "wd": 0.05,
+    "drop_path": 0.2,
+    "vit_scale": 1.5,
+    "vit_jitter": null,
+    "cnn": "",
+    "cnn_scale": 2.0,
+    "ohem": 0.0,
+    "lovasz": 1.0,
+    "aux": 0.4,
+    "haze_p": 0.3,
+    "scale": null,
+    "ema": 0.999,
+    "warmup": 1.0,
+    "eval_every": 2,
+    "workers": 12,
+    "seed": 0,
+    "refine": 0,
+    "refine_width": 64,
+    "freeze_base": false,
+    "pseudo_test": "runs/pseudo/ens_all_test_t90",
+    "pseudo_val": "",
+    "subset": 0,
+    "no_aug": false,
+    "init": "runs/vitl_e80_s15ft_all/ckpt.pt",
+    "grad_ckpt": true,
+    "max_iters": 0
+   }
+  },
+  {
+   "ckpt": "runs/vitl_pl1_f4/ckpt.pt",
+   "train_args": {
+    "name": "vitl_pl1_f4",
+    "backbone": "vit_large_patch16_dinov3.lvd1689m",
+    "fold": 4,
+    "epochs": 6,
+    "batch": 8,
+    "lr": 0.00025,
+    "enc_lr": 1.5e-05,
+    "layer_decay": 0.9,
+    "wd": 0.05,
+    "drop_path": 0.2,
+    "vit_scale": 1.5,
+    "vit_jitter": null,
+    "cnn": "",
+    "cnn_scale": 2.0,
+    "ohem": 0.0,
+    "lovasz": 1.0,
+    "aux": 0.4,
+    "haze_p": 0.3,
+    "scale": null,
+    "ema": 0.999,
+    "warmup": 1.0,
+    "eval_every": 2,
+    "workers": 12,
+    "seed": 0,
+    "refine": 0,
+    "refine_width": 64,
+    "freeze_base": false,
+    "pseudo_test": "runs/pseudo/b11_test_t90",
+    "pseudo_val": "runs/pseudo/b11_val_t90",
+    "subset": 0,
+    "no_aug": false,
+    "init": "runs/vitl_e80_s15ft_f4/ckpt.pt",
+    "grad_ckpt": true,
+    "max_iters": 0
+   }
+  }
+ ]
+}

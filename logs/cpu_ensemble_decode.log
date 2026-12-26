@@ -1,0 +1,12 @@
+single runs/refine_hard8:32         comp 0.7507 | X 0.7113  FA 0.1320  miss 0.0652
+single runs/refine_hard8_long:32    comp 0.7236 | X 0.7362  FA 0.3137  miss 0.0621
+single runs/refine_hard8:32         + min-area (2-fold CV) 0.7743
+single runs/refine_hard8_long:32    + min-area (2-fold CV) 0.7873
+ensemble (mean prob, argmax)        comp 0.7578 | X 0.7317  FA 0.1646  miss 0.0647
+  fold: bias [2.5999999046325684, 0.3499999940395355, 0.0, 1.100000023841858, 0.0, 0.0, 0.75, 0.699999988079071, 0.3499999940395355, 0.699999988079071, 0.0, 0.0, -0.3499999940395355, 0.0, 1.100000023841858, 1.4500000476837158]
+  fold: after bias + min-area  X 0.6860  FA 0.0423  miss 0.0696
+  fold: after min-area only    X 0.7107  FA 0.0346  miss 0.0716
+  fold: bias [0.3499999940395355, 0.3499999940395355, 0.0, 0.3499999940395355, 1.100000023841858, 0.3499999940395355, 1.4500000476837158, 0.0, -0.3499999940395355, 0.0, 0.3499999940395355, -0.4000000059604645, -0.3499999940395355, 0.0, 0.699999988079071, 0.3499999940395355]
+  fold: after bias + min-area  X 0.7468  FA 0.0521  miss 0.0636
+  fold: after min-area only    X 0.7539  FA 0.0469  miss 0.0636
+cross-validated: ensemble 0.7578 | + min-area 0.7880 | + bias 0.7684 | + bias + min-area 0.7742

@@ -1,0 +1,61 @@
+800 images; 2012 (image, class) pairs below 1000 px
+
+== ground-truth area 1-50 px: 514 pairs (0.040 of all cells), mean IoU 0.016, score lost 0.0395
+   components: median 3, one component 0.28; largest component holds 0.66 of the area; bbox median 7 x 11 px (h x w)
+   touches the image border: 0.16 | IoU border 0.020 vs interior 0.015
+   model predicts the class somewhere: 0.31; hit (IoU > 0): 0.09; IoU > 0.3: 0.02; median predicted area when predicted 50
+   by class (n, mean IoU, share touching border, most common surrounding class):
+     class  2: n   12  IoU 0.040  border 0.08  one-comp 0.08  around [(6, 4), (12, 4)]
+     class  3: n    5  IoU 0.000  border 0.60  one-comp 0.40  around [(1, 5)]
+     class  4: n   16  IoU 0.042  border 0.19  one-comp 0.44  around [(0, 4), (1, 3)]
+     class  5: n   21  IoU 0.000  border 0.29  one-comp 0.14  around [(1, 19), (6, 1)]
+     class  6: n   17  IoU 0.028  border 0.24  one-comp 0.29  around [(1, 7), (4, 2)]
+     class  7: n   42  IoU 0.001  border 0.12  one-comp 0.21  around [(1, 27), (5, 9)]
+     class  8: n   42  IoU 0.028  border 0.26  one-comp 0.29  around [(6, 15), (4, 6)]
+     class  9: n   34  IoU 0.011  border 0.09  one-comp 0.56  around [(0, 15), (1, 8)]
+     class 10: n   40  IoU 0.002  border 0.07  one-comp 0.35  around [(1, 22), (5, 6)]
+     class 11: n   36  IoU 0.046  border 0.06  one-comp 0.22  around [(0, 11), (1, 8)]
+     class 12: n   71  IoU 0.012  border 0.17  one-comp 0.23  around [(6, 15), (3, 11)]
+     class 13: n   46  IoU 0.032  border 0.11  one-comp 0.33  around [(1, 15), (12, 8)]
+     class 14: n   77  IoU 0.000  border 0.12  one-comp 0.18  around [(9, 25), (1, 21)]
+     class 15: n   53  IoU 0.001  border 0.26  one-comp 0.32  around [(1, 27), (7, 10)]
+
+== ground-truth area 50-200 px: 492 pairs (0.038 of all cells), mean IoU 0.175, score lost 0.0317
+   components: median 8, one component 0.07; largest component holds 0.60 of the area; bbox median 25 x 81 px (h x w)
+   touches the image border: 0.25 | IoU border 0.143 vs interior 0.186
+   model predicts the class somewhere: 0.64; hit (IoU > 0): 0.52; IoU > 0.3: 0.27; median predicted area when predicted 123
+   by class (n, mean IoU, share touching border, most common surrounding class):
+     class  2: n   16  IoU 0.220  border 0.50  one-comp 0.06  around [(6, 5), (3, 4)]
+     class  4: n   23  IoU 0.334  border 0.13  one-comp 0.09  around [(7, 14), (1, 5)]
+     class  5: n   15  IoU 0.251  border 0.53  one-comp 0.00  around [(1, 10), (0, 3)]
+     class  6: n   17  IoU 0.226  border 0.41  one-comp 0.00  around [(1, 8), (7, 3)]
+     class  7: n   40  IoU 0.030  border 0.25  one-comp 0.03  around [(1, 29), (5, 5)]
+     class  8: n   46  IoU 0.131  border 0.28  one-comp 0.02  around [(6, 12), (1, 8)]
+     class  9: n   49  IoU 0.109  border 0.33  one-comp 0.06  around [(0, 23), (1, 10)]
+     class 10: n   50  IoU 0.096  border 0.22  one-comp 0.08  around [(1, 32), (5, 5)]
+     class 11: n   40  IoU 0.232  border 0.15  one-comp 0.15  around [(1, 11), (0, 7)]
+     class 12: n   80  IoU 0.265  border 0.23  one-comp 0.01  around [(3, 15), (6, 12)]
+     class 13: n   46  IoU 0.323  border 0.15  one-comp 0.11  around [(6, 9), (1, 8)]
+     class 14: n   26  IoU 0.026  border 0.04  one-comp 0.00  around [(1, 10), (5, 5)]
+     class 15: n   39  IoU 0.086  border 0.26  one-comp 0.23  around [(1, 12), (0, 10)]
+
+== ground-truth area 200-1000 px: 1006 pairs (0.079 of all cells), mean IoU 0.460, score lost 0.0425
+   components: median 14, one component 0.04; largest component holds 0.62 of the area; bbox median 52 x 194 px (h x w)
+   touches the image border: 0.35 | IoU border 0.434 vs interior 0.474
+   model predicts the class somewhere: 0.91; hit (IoU > 0): 0.89; IoU > 0.3: 0.69; median predicted area when predicted 504
+   by class (n, mean IoU, share touching border, most common surrounding class):
+     class  0: n    5  IoU 0.772  border 1.00  one-comp 0.00  around [(1, 5)]
+     class  2: n   34  IoU 0.466  border 0.50  one-comp 0.00  around [(1, 14), (6, 6)]
+     class  3: n   18  IoU 0.235  border 0.78  one-comp 0.00  around [(1, 13), (0, 4)]
+     class  4: n   67  IoU 0.528  border 0.31  one-comp 0.00  around [(1, 27), (7, 17)]
+     class  5: n   31  IoU 0.346  border 0.68  one-comp 0.00  around [(1, 19), (0, 8)]
+     class  6: n   45  IoU 0.461  border 0.53  one-comp 0.00  around [(1, 19), (7, 8)]
+     class  7: n   71  IoU 0.330  border 0.32  one-comp 0.00  around [(1, 45), (5, 10)]
+     class  8: n   88  IoU 0.374  border 0.36  one-comp 0.00  around [(4, 16), (6, 15)]
+     class  9: n   53  IoU 0.337  border 0.32  one-comp 0.09  around [(0, 29), (7, 7)]
+     class 10: n   79  IoU 0.418  border 0.33  one-comp 0.04  around [(1, 60), (5, 10)]
+     class 11: n   66  IoU 0.535  border 0.23  one-comp 0.02  around [(0, 15), (1, 12)]
+     class 12: n  129  IoU 0.508  border 0.34  one-comp 0.04  around [(3, 56), (2, 19)]
+     class 13: n  174  IoU 0.713  border 0.29  one-comp 0.03  around [(2, 92), (11, 18)]
+     class 14: n   60  IoU 0.201  border 0.22  one-comp 0.03  around [(5, 16), (1, 15)]
+     class 15: n   86  IoU 0.319  border 0.31  one-comp 0.23  around [(0, 38), (5, 15)]

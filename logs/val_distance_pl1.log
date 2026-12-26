@@ -1,0 +1,17 @@
+800 images, score 0.8191
+distance  n   score   (competition score of the group)
+       1  80  0.8214  0.8214
+       2  80  0.8229  0.8229
+       3  80  0.8207  0.8207
+       4  80  0.8111  0.8111
+       5  80  0.8181  0.8181
+       6  80  0.8015  0.8015
+       7  80  0.8202  0.8202
+       8  80  0.8220  0.8220
+       9  80  0.8269  0.8269
+      10  80  0.8260  0.8260
+distance 1-2   n=160 score 0.8221 +- 0.0104
+distance 3-5   n=240 score 0.8166 +- 0.0081
+distance 6-10  n=400 score 0.8193 +- 0.0056
+slope of the score per frame of distance (block means removed): +0.00053  (95% interval -0.00312 .. +0.00408)
+score at distance 1: 0.8214; at distance 10: 0.8260

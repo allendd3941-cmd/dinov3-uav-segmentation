@@ -1,0 +1,10 @@
+SMOKE plain_b8: OK | peak GPU memory 22667 MiB | done in 0.2 min
+SMOKE subset800: OK | peak GPU memory 22667 MiB | done in 0.3 min
+SMOKE dihedral: OK | peak GPU memory 22671 MiB | done in 0.3 min
+SMOKE spw3: OK | peak GPU memory 22683 MiB | done in 0.2 min
+SMOKE refine6: OK | peak GPU memory 29583 MiB | done in 0.4 min
+SMOKE cnn2_b8: OK | peak GPU memory 25171 MiB | done in 0.6 min
+SMOKE cnn3l1_b4: OK | peak GPU memory 21521 MiB | done in 0.6 min
+SMOKE cnn4l1_b4: OK | peak GPU memory 31079 MiB | done in 0.9 min
+SMOKE cnn3l1_b8: FAILED: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.25 GiB. GPU 0 has a total capacity of 31.36 GiB of which | peak GPU memory 31841 MiB | 
+SMOKE finished

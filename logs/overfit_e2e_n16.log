@@ -1,0 +1,16 @@
+init <All keys matched successfully> | ViT scale 1.5 | args {'init': 'runs/vitl_e80_s15ft_f4/ckpt.pt', 'n': 16, 'iters': 1200, 'batch': 2, 'lr': 0.0005, 'enc_lr': 3e-05, 'layer_decay': 0.9, 'eval_every': 100, 'loss': 'full', 'vit_scale': None, 'fold': 4, 'seed': 0}
+memorised images: [0, 253, 527, 800, 1053, 1326, 1600, 1853, 2126, 2379, 2653, 2926, 3179, 3452, 3726, 3979] 
+held-out images: [80, 293, 587, 880, 1093, 1386, 1680, 1893, 2186, 2399, 2693, 2986, 3199, 3492, 3786, 3999]
+it     0 passes    0.0 loss nan | memorised: speckle 0.1109 edge 0.0284 interior 0.0007 all 0.0207 score 0.8735 | held-out: speckle 0.1388 edge 0.0492 interior 0.0046 all 0.0308 score 0.8000 | 0.1 min
+it   100 passes   12.5 loss 0.2551 | memorised: speckle 0.1013 edge 0.0253 interior 0.0006 all 0.0188 score 0.8954 | held-out: speckle 0.1516 edge 0.0579 interior 0.0056 all 0.0347 score 0.7868 | 1.3 min
+it   200 passes   25.0 loss 0.2126 | memorised: speckle 0.0895 edge 0.0188 interior 0.0002 all 0.0158 score 0.9165 | held-out: speckle 0.1496 edge 0.0527 interior 0.0051 all 0.0333 score 0.7847 | 2.4 min
+it   300 passes   37.5 loss 0.2103 | memorised: speckle 0.0923 edge 0.0214 interior 0.0002 all 0.0166 score 0.9185 | held-out: speckle 0.1529 edge 0.0569 interior 0.0057 all 0.0348 score 0.7787 | 3.6 min
+it   400 passes   50.0 loss 0.1917 | memorised: speckle 0.0789 edge 0.0194 interior 0.0003 all 0.0145 score 0.9336 | held-out: speckle 0.1495 edge 0.0577 interior 0.0060 all 0.0346 score 0.7738 | 4.7 min
+it   500 passes   62.5 loss 0.1887 | memorised: speckle 0.0783 edge 0.0168 interior 0.0001 all 0.0138 score 0.9398 | held-out: speckle 0.1525 edge 0.0565 interior 0.0060 all 0.0349 score 0.7758 | 5.9 min
+it   600 passes   75.0 loss 0.1722 | memorised: speckle 0.0712 edge 0.0155 interior 0.0001 all 0.0126 score 0.9454 | held-out: speckle 0.1529 edge 0.0563 interior 0.0062 all 0.0351 score 0.7829 | 7.0 min
+it   700 passes   87.5 loss 0.1728 | memorised: speckle 0.0662 edge 0.0145 interior 0.0001 all 0.0118 score 0.9498 | held-out: speckle 0.1496 edge 0.0566 interior 0.0066 all 0.0349 score 0.7745 | 8.2 min
+it   800 passes  100.0 loss 0.1751 | memorised: speckle 0.0730 edge 0.0165 interior 0.0001 all 0.0130 score 0.9457 | held-out: speckle 0.1543 edge 0.0584 interior 0.0064 all 0.0357 score 0.7707 | 9.4 min
+it   900 passes  112.5 loss 0.1604 | memorised: speckle 0.0643 edge 0.0141 interior 0.0001 all 0.0114 score 0.9519 | held-out: speckle 0.1509 edge 0.0577 interior 0.0068 all 0.0355 score 0.7735 | 10.6 min
+it  1000 passes  125.0 loss 0.1553 | memorised: speckle 0.0583 edge 0.0125 interior 0.0001 all 0.0103 score 0.9562 | held-out: speckle 0.1496 edge 0.0591 interior 0.0076 all 0.0360 score 0.7688 | 11.7 min
+it  1100 passes  137.5 loss 0.1516 | memorised: speckle 0.0649 edge 0.0148 interior 0.0001 all 0.0116 score 0.9528 | held-out: speckle 0.1559 edge 0.0603 interior 0.0072 all 0.0368 score 0.7654 | 12.8 min
+it  1200 passes  150.0 loss 0.1659 | memorised: speckle 0.0602 edge 0.0138 interior 0.0001 all 0.0108 score 0.9530 | held-out: speckle 0.1529 edge 0.0602 interior 0.0076 all 0.0366 score 0.7586 | 14.0 min

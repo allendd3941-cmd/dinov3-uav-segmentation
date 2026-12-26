@@ -1,0 +1,5 @@
+horizontal: 388 images | offset of the mask edges relative to the image edges (px): mean +0.001, std across images 0.012, 5% / 95% quantiles -0.019 / +0.019
+    two halves of the same image: correlation 0.662, std of the difference 0.011 (std of one half 0.012)
+vertical: 388 images | offset of the mask edges relative to the image edges (px): mean +0.007, std across images 0.018, 5% / 95% quantiles -0.022 / +0.036
+    two halves of the same image: correlation 0.807, std of the difference 0.012 (std of one half 0.020)
+consecutive sampled frames (10 apart): correlation of the horizontal offset 0.050

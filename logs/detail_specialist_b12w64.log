@@ -1,0 +1,13 @@
+{'prob': 'runs/vitl_pl1_ms_f4/val_prob', 'pair': None, 'blocks': 12, 'width': 64, 'iters': 8000, 'batch': 8, 'crop': 224, 'lr': 0.001, 'eval_every': 1000, 'split': 0, 'n_train_eval': 60, 'speckle_weight': 1.0}
+specialist: training on 600 images, held out 200
+parameters 0.90 M
+big model alone | specialist-train images: speckle 0.1461 edge 0.0774 interior 0.0277 score 0.8170 | held-out images: speckle 0.1396 edge 0.0504 interior 0.0086 score 0.8175
+it     0 loss nan | specialist-train images: speckle 0.1461 edge 0.0774 interior 0.0277 score 0.8170 | held-out images: speckle 0.1396 edge 0.0504 interior 0.0086 score 0.8175 | 0.2 min
+it  1000 loss 0.1377 | specialist-train images: speckle 0.1539 edge 0.0826 interior 0.0277 score 0.8094 | held-out images: speckle 0.1456 edge 0.0567 interior 0.0086 score 0.8116 | 1.7 min
+it  2000 loss 0.1519 | specialist-train images: speckle 0.1602 edge 0.0876 interior 0.0280 score 0.8055 | held-out images: speckle 0.1536 edge 0.0645 interior 0.0090 score 0.8079 | 3.2 min
+it  3000 loss 0.1382 | specialist-train images: speckle 0.1528 edge 0.0817 interior 0.0274 score 0.8116 | held-out images: speckle 0.1444 edge 0.0566 interior 0.0087 score 0.8126 | 4.7 min
+it  4000 loss 0.1332 | specialist-train images: speckle 0.1557 edge 0.0847 interior 0.0276 score 0.8093 | held-out images: speckle 0.1490 edge 0.0624 interior 0.0092 score 0.8098 | 6.2 min
+it  5000 loss 0.1531 | specialist-train images: speckle 0.1593 edge 0.0907 interior 0.0281 score 0.8054 | held-out images: speckle 0.1563 edge 0.0729 interior 0.0111 score 0.8048 | 7.7 min
+it  6000 loss 0.1332 | specialist-train images: speckle 0.1473 edge 0.0795 interior 0.0276 score 0.8150 | held-out images: speckle 0.1410 edge 0.0554 interior 0.0094 score 0.8140 | 9.2 min
+it  7000 loss 0.1139 | specialist-train images: speckle 0.1487 edge 0.0790 interior 0.0274 score 0.8150 | held-out images: speckle 0.1412 edge 0.0535 interior 0.0089 score 0.8136 | 10.6 min
+it  8000 loss 0.1286 | specialist-train images: speckle 0.1505 edge 0.0795 interior 0.0273 score 0.8134 | held-out images: speckle 0.1438 edge 0.0565 interior 0.0095 score 0.8123 | 12.1 min

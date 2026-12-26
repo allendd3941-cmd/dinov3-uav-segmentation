@@ -1,0 +1,37 @@
+config {"name": "vitl_ft2ctrl_f4", "backbone": "vit_large_patch16_dinov3.lvd1689m", "fold": 4, "epochs": 6, "batch": 8, "lr": 0.00025, "enc_lr": 1.5e-05, "layer_decay": 0.9, "wd": 0.05, "drop_path": 0.2, "vit_scale": 1.5, "vit_jitter": null, "cnn": "", "cnn_scale": 2.0, "ohem": 0.0, "lovasz": 1.0, "aux": 0.4, "haze_p": 0.3, "scale": null, "ema": 0.999, "warmup": 1.0, "eval_every": 2, "workers": 12, "seed": 0, "refine": 0, "refine_width": 64, "freeze_base": false, "pseudo_test": "", "pseudo_val": "", "subset": 0, "no_aug": false, "init": "runs/vitl_e80_s15ft_f4/ckpt.pt", "grad_ckpt": true, "max_iters": 0}
+training images: 3200
+init <All keys matched successfully>
+params 308.4M (ViT 303.1M)
+ep 1 it 100/400 loss 0.3107 ce 0.0774 lov 0.1603 aux 0.1823 | 2.9 min
+ep 1 it 200/400 loss 0.3155 ce 0.0783 lov 0.1637 aux 0.1838 | 6.8 min
+ep 1 it 300/400 loss 0.3194 ce 0.0807 lov 0.1639 aux 0.1872 | 10.6 min
+ep 1 it 400/400 loss 0.3185 ce 0.0807 lov 0.1632 aux 0.1866 | 14.3 min
+ep 2 it 100/400 loss 0.3201 ce 0.0817 lov 0.1633 aux 0.1877 | 18.5 min
+ep 2 it 200/400 loss 0.3234 ce 0.0827 lov 0.1659 aux 0.1869 | 22.2 min
+ep 2 it 300/400 loss 0.3218 ce 0.0817 lov 0.1654 aux 0.1865 | 24.2 min
+ep 2 it 400/400 loss 0.3215 ce 0.0815 lov 0.1655 aux 0.1865 | 26.2 min
+EVAL ep 2 | val comp 0.8109 (old-400 split 0.8155) X 0.7500 FA 0.0279 miss 0.0663 | cell mIoU 0.8791 acc 0.9660 | train-view comp 0.8553 cell 0.9495
+     IoU when present per class: [0.958, 0.892, 0.899, 0.784, 0.827, 0.69, 0.814, 0.618, 0.685, 0.656, 0.63, 0.658, 0.643, 0.787, 0.437, 0.498]
+ep 3 it 100/400 loss 0.3197 ce 0.0799 lov 0.1659 aux 0.1849 | 28.8 min
+ep 3 it 200/400 loss 0.3237 ce 0.0807 lov 0.1685 aux 0.1861 | 30.8 min
+ep 3 it 300/400 loss 0.3197 ce 0.0801 lov 0.1655 aux 0.1850 | 32.8 min
+ep 3 it 400/400 loss 0.3201 ce 0.0807 lov 0.1648 aux 0.1865 | 34.8 min
+ep 4 it 100/400 loss 0.3097 ce 0.0773 lov 0.1597 aux 0.1819 | 36.8 min
+ep 4 it 200/400 loss 0.3167 ce 0.0807 lov 0.1613 aux 0.1866 | 38.7 min
+ep 4 it 300/400 loss 0.3186 ce 0.0809 lov 0.1629 aux 0.1868 | 40.7 min
+ep 4 it 400/400 loss 0.3171 ce 0.0803 lov 0.1623 aux 0.1863 | 42.7 min
+EVAL ep 4 | val comp 0.8124 (old-400 split 0.8165) X 0.7512 FA 0.0254 miss 0.0652 | cell mIoU 0.8825 acc 0.9676 | train-view comp 0.8572 cell 0.9505
+     IoU when present per class: [0.958, 0.894, 0.899, 0.786, 0.828, 0.69, 0.815, 0.623, 0.688, 0.659, 0.629, 0.662, 0.642, 0.786, 0.438, 0.497]
+ep 5 it 100/400 loss 0.3176 ce 0.0815 lov 0.1613 aux 0.1872 | 45.3 min
+ep 5 it 200/400 loss 0.3129 ce 0.0798 lov 0.1589 aux 0.1857 | 47.3 min
+ep 5 it 300/400 loss 0.3156 ce 0.0800 lov 0.1610 aux 0.1865 | 49.3 min
+ep 5 it 400/400 loss 0.3136 ce 0.0790 lov 0.1604 aux 0.1857 | 51.3 min
+ep 6 it 100/400 loss 0.3134 ce 0.0770 lov 0.1618 aux 0.1864 | 53.3 min
+ep 6 it 200/400 loss 0.3124 ce 0.0778 lov 0.1603 aux 0.1858 | 55.2 min
+ep 6 it 300/400 loss 0.3092 ce 0.0772 lov 0.1583 aux 0.1844 | 57.2 min
+ep 6 it 400/400 loss 0.3084 ce 0.0771 lov 0.1574 aux 0.1847 | 59.2 min
+EVAL ep 6 | val comp 0.8150 (old-400 split 0.8194) X 0.7543 FA 0.0245 miss 0.0653 | cell mIoU 0.8839 acc 0.9681 | train-view comp 0.8581 cell 0.9512
+     IoU when present per class: [0.959, 0.896, 0.901, 0.79, 0.831, 0.695, 0.817, 0.624, 0.691, 0.662, 0.634, 0.669, 0.645, 0.793, 0.44, 0.499]
+HAZE dust: clean 0.8172 -> synthetic 0.7989 (n=100)
+HAZE fog: clean 0.8126 -> synthetic 0.7727 (n=100)
+done in 60.8 min

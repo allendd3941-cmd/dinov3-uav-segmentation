@@ -1,0 +1,8 @@
+40 images, 1048086 speckle test pixels (pixel-weighted accuracy)
+most frequent class in the image's speckle : 0.3446
+network (runs/vitl_pl1_ms_f4/val_pred)                      : 0.8760
+in-image oracle: local class mix (ground truth, 15x15) only: 0.6339
+in-image oracle: local class mix + pixel RGB               : 0.8406
+in-image oracle: local class mix + 7x7 RGB window          : 0.8715
+in-image oracle: network probabilities, refitted in-image  : 0.8836
+in-image oracle: network probabilities + 7x7 RGB window    : 0.8949

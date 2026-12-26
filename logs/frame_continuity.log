@@ -1,0 +1,21 @@
+lag    1: L1 distance of class-area histograms 0.508  (same 20-block 0.507, across block boundary 0.528)
+lag    2: L1 distance of class-area histograms 0.659  (same 20-block 0.657, across block boundary 0.679)
+lag    5: L1 distance of class-area histograms 0.767  (same 20-block 0.767, across block boundary 0.767)
+lag   10: L1 distance of class-area histograms 0.848  (same 20-block 0.843, across block boundary 0.853)
+lag   19: L1 distance of class-area histograms 0.917  (same 20-block 0.924, across block boundary 0.917)
+lag   20: L1 distance of class-area histograms 0.922
+lag   21: L1 distance of class-area histograms 0.926
+lag   40: L1 distance of class-area histograms 0.974
+lag   60: L1 distance of class-area histograms 0.990
+lag  100: L1 distance of class-area histograms 0.991
+lag  200: L1 distance of class-area histograms 0.983
+lag  500: L1 distance of class-area histograms 0.983
+random pair within the same 1000-image segment: 0.980
+random pair anywhere: 0.986
+mean distance to next frame by position in 20-block: [0.509 0.488 0.498 0.472 0.494 0.506 0.535 0.516 0.522 0.5   0.52  0.505
+ 0.501 0.494 0.526 0.533 0.509 0.479 0.517 0.535]
+position in 100-chunk == last: 0.598  vs other: 0.507
+position in 200-chunk == last: 0.608  vs other: 0.507
+position in 400-chunk == last: 0.551  vs other: 0.508
+position in 500-chunk == last: 0.664  vs other: 0.508
+position in 1000-chunk == last: 0.970  vs other: 0.508

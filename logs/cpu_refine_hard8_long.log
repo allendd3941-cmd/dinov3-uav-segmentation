@@ -1,0 +1,95 @@
+refiner params 0.48M
+it   100 loss 0.3580 0.81 s/it
+it   200 loss 0.2908 0.84 s/it
+it   300 loss 0.2606 0.88 s/it
+it   400 loss 0.2212 0.91 s/it
+it   500 loss 0.2008 0.92 s/it
+it   600 loss 0.2015 0.93 s/it
+it   700 loss 0.1873 0.94 s/it
+it   800 loss 0.1864 0.95 s/it
+it   900 loss 0.1817 0.95 s/it
+it  1000 loss 0.1877 0.95 s/it
+EVAL {"iter": 1000, "minutes": 16.30479825735092, "comp_miou": 0.7776185097080139, "dataset_miou": 0.865380934511167, "coarse_only_comp_miou": 0.7599229657527418, "iou_when_present": 0.6794764947094997, "false_alarm_rate": 0.14978002070393373, "miss_rate": 0.07233463476607958}
+it  1100 loss 0.1737 0.98 s/it
+it  1200 loss 0.1721 0.98 s/it
+it  1300 loss 0.1644 0.98 s/it
+it  1400 loss 0.1584 0.98 s/it
+it  1500 loss 0.1642 0.97 s/it
+it  1600 loss 0.1630 0.97 s/it
+it  1700 loss 0.1583 0.98 s/it
+it  1800 loss 0.1607 0.99 s/it
+it  1900 loss 0.1516 1.00 s/it
+it  2000 loss 0.1611 1.00 s/it
+EVAL {"iter": 2000, "minutes": 33.791105926036835, "comp_miou": 0.7551294993996497, "dataset_miou": 0.8734814404276887, "coarse_only_comp_miou": 0.7599229657527418, "iou_when_present": 0.6894499977140576, "false_alarm_rate": 0.2740182328190743, "miss_rate": 0.04681900797240986}
+it  2100 loss 0.1608 1.02 s/it
+it  2200 loss 0.1591 1.02 s/it
+it  2300 loss 0.1460 1.02 s/it
+it  2400 loss 0.1438 1.02 s/it
+it  2500 loss 0.1546 1.02 s/it
+it  2600 loss 0.1495 1.03 s/it
+it  2700 loss 0.1477 1.04 s/it
+it  2800 loss 0.1513 1.04 s/it
+it  2900 loss 0.1447 1.04 s/it
+it  3000 loss 0.1408 1.04 s/it
+EVAL {"iter": 3000, "minutes": 52.26842827399572, "comp_miou": 0.7535626679368145, "dataset_miou": 0.8779437449326337, "coarse_only_comp_miou": 0.7599229657527418, "iou_when_present": 0.6962051832703722, "false_alarm_rate": 0.2881754618630996, "miss_rate": 0.05420700709083917}
+it  3100 loss 0.1519 1.04 s/it
+it  3200 loss 0.1425 1.04 s/it
+it  3300 loss 0.1340 1.04 s/it
+it  3400 loss 0.1472 1.04 s/it
+it  3500 loss 0.1419 1.04 s/it
+it  3600 loss 0.1388 1.04 s/it
+it  3700 loss 0.1396 1.04 s/it
+it  3800 loss 0.1397 1.04 s/it
+it  3900 loss 0.1358 1.04 s/it
+it  4000 loss 0.1392 1.04 s/it
+EVAL {"iter": 4000, "minutes": 70.03859989245733, "comp_miou": 0.752802169143189, "dataset_miou": 0.8827646277424859, "coarse_only_comp_miou": 0.7599229657527418, "iou_when_present": 0.7035404219932448, "false_alarm_rate": 0.27648801319240557, "miss_rate": 0.03877219763485369}
+it  4100 loss 0.1360 1.05 s/it
+it  4200 loss 0.1395 1.05 s/it
+it  4300 loss 0.1337 1.05 s/it
+it  4400 loss 0.1352 1.05 s/it
+it  4500 loss 0.1311 1.05 s/it
+it  4600 loss 0.1333 1.05 s/it
+it  4700 loss 0.1342 1.05 s/it
+it  4800 loss 0.1344 1.05 s/it
+it  4900 loss 0.1338 1.05 s/it
+it  5000 loss 0.1277 1.05 s/it
+EVAL {"iter": 5000, "minutes": 87.72655983368556, "comp_miou": 0.7280318008816833, "dataset_miou": 0.8857705879141133, "coarse_only_comp_miou": 0.7599229657527418, "iou_when_present": 0.7072433335362291, "false_alarm_rate": 0.3716423985666601, "miss_rate": 0.03286966347252654}
+it  5100 loss 0.1312 1.05 s/it
+it  5200 loss 0.1312 1.05 s/it
+it  5300 loss 0.1289 1.05 s/it
+it  5400 loss 0.1262 1.04 s/it
+it  5500 loss 0.1329 1.04 s/it
+it  5600 loss 0.1316 1.04 s/it
+it  5700 loss 0.1288 1.04 s/it
+it  5800 loss 0.1238 1.03 s/it
+it  5900 loss 0.1267 1.03 s/it
+it  6000 loss 0.1272 1.03 s/it
+EVAL {"iter": 6000, "minutes": 103.4875563621521, "comp_miou": 0.7269726209871148, "dataset_miou": 0.8880922903967879, "coarse_only_comp_miou": 0.7599229657527418, "iou_when_present": 0.7100438478768131, "false_alarm_rate": 0.36362853930726097, "miss_rate": 0.03745834459820851}
+it  6100 loss 0.1261 1.03 s/it
+it  6200 loss 0.1237 1.03 s/it
+it  6300 loss 0.1261 1.03 s/it
+it  6400 loss 0.1256 1.03 s/it
+it  6500 loss 0.1287 1.03 s/it
+it  6600 loss 0.1283 1.03 s/it
+it  6700 loss 0.1278 1.02 s/it
+it  6800 loss 0.1238 1.02 s/it
+it  6900 loss 0.1166 1.02 s/it
+it  7000 loss 0.1270 1.02 s/it
+EVAL {"iter": 7000, "minutes": 119.35695716937383, "comp_miou": 0.731536101324598, "dataset_miou": 0.8895490703527767, "coarse_only_comp_miou": 0.7599229657527418, "iou_when_present": 0.7120243125119461, "false_alarm_rate": 0.3703058510215382, "miss_rate": 0.03159457564565141}
+it  7100 loss 0.1189 1.02 s/it
+it  7200 loss 0.1240 1.02 s/it
+it  7300 loss 0.1257 1.02 s/it
+it  7400 loss 0.1243 1.02 s/it
+it  7500 loss 0.1244 1.02 s/it
+it  7600 loss 0.1186 1.01 s/it
+it  7700 loss 0.1185 1.01 s/it
+it  7800 loss 0.1206 1.01 s/it
+it  7900 loss 0.1189 1.01 s/it
+it  8000 loss 0.1229 1.01 s/it
+EVAL {"iter": 8000, "minutes": 135.62155128320057, "comp_miou": 0.7334442762832942, "dataset_miou": 0.8898188216091427, "coarse_only_comp_miou": 0.7599229657527418, "iou_when_present": 0.7125613238063755, "false_alarm_rate": 0.3599771550966681, "miss_rate": 0.03159457564565141}
+FINAL refine[oracle_hard8] full val: comp 0.7400 dataset 0.8989 | coarse only: comp 0.7618
+per_class_score [0.949, 0.912, 0.861, 0.734, 0.733, 0.64, 0.78, 0.698, 0.705, 0.596, 0.668, 0.626, 0.544, 0.768, 0.837, 0.788]
+present_rate [1.0, 1.0, 0.805, 0.998, 0.78, 0.742, 0.825, 0.61, 0.725, 0.558, 0.47, 0.392, 0.668, 0.69, 0.348, 0.415]
+iou_when_present [0.949, 0.912, 0.889, 0.736, 0.818, 0.694, 0.776, 0.664, 0.693, 0.612, 0.624, 0.632, 0.557, 0.704, 0.532, 0.585]
+false_alarm_rate [nan, nan, 0.256, 1.0, 0.568, 0.515, 0.2, 0.25, 0.264, 0.424, 0.292, 0.379, 0.481, 0.089, 0.0, 0.068]
+miss_rate [0.0, 0.0, 0.003, 0.003, 0.003, 0.02, 0.021, 0.041, 0.031, 0.027, 0.09, 0.051, 0.007, 0.047, 0.194, 0.139]

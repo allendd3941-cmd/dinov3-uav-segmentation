@@ -1,0 +1,4 @@
+800 images, temperature 1.0, 3 iterations
+argmax          : raw 0.8191 (X 0.7546, FA 0.0103) | gate on own area: 0.8189 (X 0.7542) | gate on expected area: 0.8186 (X 0.7540) | gate on argmax area: 0.8189 (X 0.7542)
+exclusive U^1.0 : raw 0.7358 (X 0.7604, FA 0.3294) | gate on own area: 0.7865 (X 0.7309) | gate on expected area: 0.8192 (X 0.7569) | gate on argmax area: 0.8209 (X 0.7565)
+overlap         : raw 0.7763 (X 0.7609, FA 0.1827) | gate on own area: 0.8163 (X 0.7539) | gate on expected area: 0.8195 (X 0.7573) | gate on argmax area: 0.8211 (X 0.7569)

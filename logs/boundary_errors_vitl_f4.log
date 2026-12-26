@@ -1,0 +1,13 @@
+distance to boundary (px) | share of all pixels | error rate inside | share of all errors
+      1-1     0.200  0.154  0.617
+      2-2     0.052  0.061  0.064
+      3-4     0.085  0.042  0.072
+      5-8     0.106  0.029  0.062
+      9-16    0.119  0.023  0.055
+     17-999   0.438  0.015  0.130
+   1000-      0.000  0.000  0.000
+prediction                                       comp 0.7643
+pixels touching a boundary corrected (d<=1)      comp 0.9038
+d<=2 corrected                                   comp 0.9410
+d<=4 corrected                                   comp 0.9688
+only d<=2 errors kept (interior corrected)       comp 0.7971

@@ -1,0 +1,8 @@
+{'prob': 'runs/pair_prob', 'pair': [1001, 1010], 'blocks': 12, 'width': 64, 'iters': 4000, 'batch': 8, 'crop': 224, 'lr': 0.002, 'eval_every': 2000, 'split': 0, 'n_train_eval': 60, 'speckle_weight': 1.0}
+frame 1001 -> frame 1010; copying the mask of A to B: speckle 0.8866 edge 0.7392 interior 0.5290 score 0.1151
+specialist: training on 1 images, held out 1
+parameters 0.90 M
+big model alone | specialist-train images: speckle 0.0893 edge 0.0206 interior 0.0005 score 0.8699 | held-out images: speckle 0.1593 edge 0.0328 interior 0.0006 score 0.9166
+it     0 loss nan | specialist-train images: speckle 0.0893 edge 0.0206 interior 0.0005 score 0.8699 | held-out images: speckle 0.1593 edge 0.0328 interior 0.0006 score 0.9166 | 0.0 min
+it  2000 loss 0.0099 | specialist-train images: speckle 0.0226 edge 0.0060 interior 0.0001 score 0.9554 | held-out images: speckle 0.2203 edge 0.0448 interior 0.0009 score 0.6452 | 1.8 min
+it  4000 loss 0.0024 | specialist-train images: speckle 0.0098 edge 0.0023 interior 0.0000 score 0.9843 | held-out images: speckle 0.2478 edge 0.0513 interior 0.0015 score 0.6262 | 3.7 min

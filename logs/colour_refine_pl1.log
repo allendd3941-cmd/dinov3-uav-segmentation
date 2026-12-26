@@ -1,0 +1,14 @@
+100/200 images
+200/200 images
+runs/vitl_pl1_ms_f4/val_prob: 200 validation images; parameters chosen on 100 images, reported on the other 100
+setting                                      | chosen-on half: speckle  score | reported half:  speckle     edge interior    score
+network (argmax)                             |                 0.1284  0.8112 |                  0.1281   0.0530   0.0266   0.8276
+{'k': 9, 'beta': 0.1, 'iters': 3, 'vfloor': 0.001} |                 0.1272  0.8118 |                  0.1268   0.0539   0.0267   0.8273
+{'k': 9, 'beta': 0.1, 'iters': 3, 'vfloor': 0.004} |                 0.1273  0.8118 |                  0.1269   0.0538   0.0267   0.8273
+{'k': 9, 'beta': 0.1, 'iters': 1, 'vfloor': 0.001} |                 0.1273  0.8118 |                  0.1269   0.0538   0.0267   0.8272
+{'k': 9, 'beta': 0.1, 'iters': 1, 'vfloor': 0.004} |                 0.1274  0.8117 |                  0.1270   0.0537   0.0267   0.8272
+{'k': 15, 'beta': 0.1, 'iters': 1, 'vfloor': 0.001} |                 0.1275  0.8116 |                  0.1271   0.0535   0.0267   0.8267
+{'k': 15, 'beta': 0.1, 'iters': 1, 'vfloor': 0.004} |                 0.1275  0.8116 |                  0.1271   0.0534   0.0267   0.8274
+{'k': 15, 'beta': 0.1, 'iters': 3, 'vfloor': 0.001} |                 0.1275  0.8116 |                  0.1270   0.0537   0.0267   0.8266
+{'k': 15, 'beta': 0.1, 'iters': 3, 'vfloor': 0.004} |                 0.1274  0.8115 |                  0.1270   0.0535   0.0267   0.8273
+{'k': 9, 'beta': 0.5, 'iters': 3, 'vfloor': 0.001} |                 0.1357  0.7999 |                  0.1348   0.0634   0.0279   0.8168

@@ -1,0 +1,48 @@
+head params 0.60M
+ep 1 it 50 loss 1.6409 1.0 min
+ep 1 it 100 loss 1.2986 2.0 min
+ep 1 it 150 loss 1.1059 3.0 min
+ep 1 it 200 loss 0.9994 4.0 min
+ep 1 it 250 loss 0.9196 5.0 min
+ep 1 it 300 loss 0.8626 6.0 min
+EVAL {"epoch": 1, "minutes": 6.1546118776003516, "train_loss": 0.8626337025562922, "val_kl": 0.4390388010442257, "comp_miou_bilinear_up": 0.5088270822144706, "dataset_miou": 0.4486371552857272}
+ep 2 it 50 loss 0.5370 7.2 min
+ep 2 it 100 loss 0.5408 8.2 min
+ep 2 it 150 loss 0.5398 9.2 min
+ep 2 it 200 loss 0.5371 10.1 min
+ep 2 it 250 loss 0.5354 11.0 min
+ep 2 it 300 loss 0.5298 11.8 min
+EVAL {"epoch": 2, "minutes": 11.953335956732433, "train_loss": 0.5298184170325597, "val_kl": 0.3962786459363997, "comp_miou_bilinear_up": 0.5267628498368696, "dataset_miou": 0.4665703758633348}
+ep 3 it 50 loss 0.4881 12.8 min
+ep 3 it 100 loss 0.4879 13.7 min
+ep 3 it 150 loss 0.4791 14.7 min
+ep 3 it 200 loss 0.4717 15.8 min
+ep 3 it 250 loss 0.4707 16.8 min
+ep 3 it 300 loss 0.4683 17.9 min
+EVAL {"epoch": 3, "minutes": 18.011762805779775, "train_loss": 0.46832368542750674, "val_kl": 0.3565004056878388, "comp_miou_bilinear_up": 0.5441899709173147, "dataset_miou": 0.4960129708144191}
+ep 4 it 50 loss 0.4290 19.1 min
+ep 4 it 100 loss 0.4247 20.1 min
+ep 4 it 150 loss 0.4296 21.2 min
+ep 4 it 200 loss 0.4284 22.2 min
+ep 4 it 250 loss 0.4268 23.2 min
+ep 4 it 300 loss 0.4261 24.3 min
+EVAL {"epoch": 4, "minutes": 24.389941108226775, "train_loss": 0.4260974135994911, "val_kl": 0.35011390605941417, "comp_miou_bilinear_up": 0.5506083338257761, "dataset_miou": 0.5024424580463065}
+ep 5 it 50 loss 0.3887 25.5 min
+ep 5 it 100 loss 0.3991 26.7 min
+ep 5 it 150 loss 0.3973 27.8 min
+ep 5 it 200 loss 0.3979 29.0 min
+ep 5 it 250 loss 0.3946 30.1 min
+ep 5 it 300 loss 0.3940 31.3 min
+EVAL {"epoch": 5, "minutes": 31.44968314965566, "train_loss": 0.39402367581923803, "val_kl": 0.3261919043585658, "comp_miou_bilinear_up": 0.5602976311363501, "dataset_miou": 0.5163966060248506}
+ep 6 it 50 loss 0.3898 32.6 min
+ep 6 it 100 loss 0.3768 33.8 min
+ep 6 it 150 loss 0.3763 35.0 min
+ep 6 it 200 loss 0.3758 36.2 min
+ep 6 it 250 loss 0.3766 37.4 min
+ep 6 it 300 loss 0.3771 38.5 min
+EVAL {"epoch": 6, "minutes": 38.6539312561353, "train_loss": 0.37713743686676027, "val_kl": 0.32278108078986406, "comp_miou_bilinear_up": 0.5604946372342586, "dataset_miou": 0.5232687040567826}
+FINAL dino head (bilinear upsample) full val: comp 0.5629 dataset 0.5220 kl 0.3244
+iou_when_present [0.756, 0.72, 0.657, 0.473, 0.466, 0.275, 0.567, 0.234, 0.22, 0.19, 0.102, 0.225, 0.21, 0.439, 0.033, 0.006]
+false_alarm_rate [nan, nan, 0.231, 1.0, 0.057, 0.126, 0.057, 0.167, 0.173, 0.079, 0.094, 0.14, 0.045, 0.121, 0.057, 0.013]
+miss_rate [0.012, 0.0, 0.062, 0.013, 0.038, 0.114, 0.061, 0.357, 0.203, 0.359, 0.452, 0.248, 0.393, 0.199, 0.777, 0.843]
+saved coarse probs

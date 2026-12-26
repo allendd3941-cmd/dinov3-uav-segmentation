@@ -1,0 +1,5 @@
+baseline comp 0.7868 | mean false-alarm rate 0.096 | mean miss rate 0.087 | IoU when present 0.673
+score if every false alarm were removed (upper bound): 0.7961
+fold: 0.7862 -> 0.7905  thresholds [0, 0, 0, 3, 12, 0, 0, 0, 200, 25, 50, 0, 25, 0, 12, 3]
+fold: 0.7873 -> 0.7902  thresholds [0, 0, 0, 0, 3, 0, 0, 200, 50, 100, 6, 3, 0, 0, 12, 12]
+cross-validated gain from min-area decoding: +0.0036

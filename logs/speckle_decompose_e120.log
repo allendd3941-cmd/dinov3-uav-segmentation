@@ -1,0 +1,6 @@
+prediction                                 speckle error  wrong class set  wrong arrangement
+runs/vitb_f4/val_pred                             0.1813           0.0329             0.1484
+runs/vitb_e80_f4/val_pred                         0.1479           0.0256             0.1223
+runs/vitb_e120_f4/val_pred                        0.1380           0.0231             0.1149
+reference: 7x7 majority class                     0.3043
+reference: label 4 px to the left                 0.4478

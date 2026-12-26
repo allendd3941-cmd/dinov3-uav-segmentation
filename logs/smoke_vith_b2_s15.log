@@ -1,0 +1,8 @@
+1796733519 config {"name": "tmp_smoke_vith", "backbone": "vit_huge_plus_patch16_dinov3.lvd1689m", "fold": -1, "epochs": 1, "batch": 2, "lr": 0.001, "enc_lr": 6e-05, "layer_decay": 0.9, "wd": 0.05, "drop_path": 0.2, "vit_scale": 1.5, "vit_jitter": null, "cnn": "", "cnn_scale": 2.0, "cnn_level": 2, "vflip": false, "rot90": false, "speckle_weight": 1.0, "val_chunk": 20, "ohem": 0.0, "lovasz": 1.0, "aux": 0.4, "haze_p": 0.3, "scale": null, "ema": 0.999, "warmup": 1.0, "eval_every": 2, "workers": 12, "seed": 0, "refine": 0, "refine_width": 64, "freeze_base": false, "pseudo_test": "", "pseudo_val": "", "subset": 0, "no_aug": false, "init": "", "compile": false, "grad_ckpt": true, "max_iters": 200}
+1796733519 training images: 4000
+1796733526 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+1796733535 params 846.1M (ViT 840.5M)
+1796733597 ep 1 it 100/200 loss 3.1290 ce 1.8521 lov 0.6696 aux 1.5181 | 1.0 min
+1796733658 ep 1 it 200/200 loss 2.6801 ce 1.5349 lov 0.6447 aux 1.2514 | 2.1 min
+1796733671 EVAL ep 1 | no validation fold | train-view comp 0.4507 cell 0.2870
+1796733673 done in 2.3 min

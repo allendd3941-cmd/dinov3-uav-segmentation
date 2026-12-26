@@ -1,0 +1,31 @@
+refiner params 0.48M
+it   100 loss 0.1118 1.20 s/it
+it   200 loss 0.0834 1.20 s/it
+it   300 loss 0.0766 1.28 s/it
+it   400 loss 0.0697 1.32 s/it
+it   500 loss 0.0668 1.35 s/it
+EVAL {"iter": 500, "minutes": 11.82031766573588, "comp_miou": 0.8842091569191768, "dataset_miou": 0.932571487729324, "coarse_only_comp_miou": 0.8371319494523354}
+it   600 loss 0.0695 1.42 s/it
+it   700 loss 0.0631 1.43 s/it
+it   800 loss 0.0632 1.52 s/it
+it   900 loss 0.0613 1.59 s/it
+it  1000 loss 0.0616 1.65 s/it
+EVAL {"iter": 1000, "minutes": 28.23890602986018, "comp_miou": 0.892885297751177, "dataset_miou": 0.9378721011638351, "coarse_only_comp_miou": 0.8371319494523354}
+it  1100 loss 0.0589 1.74 s/it
+it  1200 loss 0.0568 1.77 s/it
+it  1300 loss 0.0553 1.80 s/it
+it  1400 loss 0.0546 1.76 s/it
+it  1500 loss 0.0525 1.71 s/it
+EVAL {"iter": 1500, "minutes": 43.06652491490046, "comp_miou": 0.8959246292488418, "dataset_miou": 0.9410566748338663, "coarse_only_comp_miou": 0.8371319494523354}
+it  1600 loss 0.0529 1.68 s/it
+it  1700 loss 0.0535 1.64 s/it
+it  1800 loss 0.0547 1.60 s/it
+it  1900 loss 0.0517 1.57 s/it
+it  2000 loss 0.0515 1.54 s/it
+EVAL {"iter": 2000, "minutes": 51.854593706130984, "comp_miou": 0.8986840946381573, "dataset_miou": 0.9424500472168441, "coarse_only_comp_miou": 0.8371319494523354}
+FINAL refine[oracle] full val: comp 0.8988 dataset 0.9473 | coarse only: comp 0.8386
+per_class_score [0.976, 0.944, 0.957, 0.842, 0.935, 0.845, 0.889, 0.866, 0.88, 0.897, 0.91, 0.905, 0.838, 0.899, 0.88, 0.918]
+present_rate [1.0, 1.0, 0.805, 0.998, 0.78, 0.742, 0.825, 0.61, 0.725, 0.558, 0.47, 0.392, 0.668, 0.69, 0.348, 0.415]
+iou_when_present [0.976, 0.944, 0.947, 0.842, 0.916, 0.791, 0.866, 0.78, 0.834, 0.815, 0.808, 0.758, 0.761, 0.854, 0.654, 0.801]
+false_alarm_rate [nan, nan, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.008, 0.0, 0.0, 0.0]
+miss_rate [0.0, 0.0, 0.012, 0.005, 0.003, 0.027, 0.012, 0.041, 0.034, 0.018, 0.043, 0.064, 0.026, 0.029, 0.108, 0.06]

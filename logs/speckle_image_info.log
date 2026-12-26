@@ -1,0 +1,12 @@
+200 training images
+1. alignment: correlation(image gradient shifted by s, label change)
+   shift s (px):       -3     -2     -1     +0     +1     +2     +3
+   horizontal:      0.139  0.155  0.180  0.495  0.179  0.155  0.139
+   vertical:        0.132  0.149  0.178  0.468  0.167  0.139  0.123
+2. resolution: mean absolute error (grey levels) after down- and up-scaling
+   x1.25: whole image 3.54, speckle regions 8.50
+   x1.5: whole image 4.32, speckle regions 10.45
+   x2.0: whole image 5.40, speckle regions 13.15
+3. local signal: does |colour difference| of two neighbouring pixels tell that their labels differ?
+   speckle   : AUC 0.813 | pairs with different labels 0.307 | colour difference (sum of 3 channels): different labels 120.9, same label 36.4
+   edge band : AUC 0.827 | pairs with different labels 0.070 | colour difference (sum of 3 channels): different labels 119.1, same label 28.3

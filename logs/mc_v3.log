@@ -1,0 +1,36 @@
+params: plan/mc_params_v3.json   n = 400000
+IoU when present X : mean 0.7174  5%..95% 0.6481..0.7847
+in-domain V        : mean 0.7823  5%..95% 0.7302..0.8325
+public LB          : mean 0.7728  sd 0.0412  quantiles 5/25/50/75/95 = 0.7084 0.7456 0.7711 0.7975 0.8439
+P(LB > 0.8) = 0.2309   (Monte-Carlo s.e. 0.0007)
+conditional on scenario:
+   random public split      weight 0.50   P = 0.1918
+   private = dust+fog       weight 0.40   P = 0.2947
+   private = first 200      weight 0.10   P = 0.1715
+   metric = per-image       weight 0.90   P = 0.1655
+   metric = dataset-level   weight 0.10   P = 0.8195
+P(LB > 0.70) = 0.9689
+P(LB > 0.75) = 0.7114
+P(LB > 0.78) = 0.4084
+P(LB > target) by share of the detail gap closed (psi):
+   psi 0.0-0.2: prior weight 0.08   P = 0.052
+   psi 0.2-0.3: prior weight 0.11   P = 0.071
+   psi 0.3-0.4: prior weight 0.15   P = 0.097
+   psi 0.4-0.5: prior weight 0.17   P = 0.146
+   psi 0.5-0.6: prior weight 0.17   P = 0.223
+   psi 0.6-0.7: prior weight 0.15   P = 0.329
+   psi 0.7-1.0: prior weight 0.19   P = 0.509
+P(LB > target) by final in-domain validation score V (what the gates measure):
+   V 0.76-0.78: weight 0.23   P = 0.083
+   V 0.78-0.80: weight 0.24   P = 0.120
+   V 0.80-0.82: weight 0.18   P = 0.410
+   V 0.82-0.84: weight 0.09   P = 0.836
+   V 0.84-0.86: weight 0.02   P = 0.955
+   V 0.86-0.88: weight 0.00   P = 0.982
+rank correlation of inputs with LB:
+   psi      +0.52
+   x        +0.77
+   fa       -0.06
+   p_fog    -0.05
+   p_dust   -0.03
+saved fig/mc_plan_v3.png

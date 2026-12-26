@@ -1,0 +1,3 @@
+cached runs/cache/train_img.npy (4000, 600, 800, 3)
+cached runs/cache/train_mask.npy (4000, 600, 800)
+cached runs/cache/test_img.npy (1000, 600, 800, 3)

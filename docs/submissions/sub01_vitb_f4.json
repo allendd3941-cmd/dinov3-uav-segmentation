@@ -1,0 +1,59 @@
+{
+ "csv": "submissions/sub01_vitb_f4.csv",
+ "sha256": "399211852f4d29c4e5efd83bd6b052b2e390e910a20bd7a38dfd85e4b38d19fd",
+ "created": "2026-12-06 00:02:42",
+ "git_commit": "f7b2eb6",
+ "command": "python code/infer.py --ckpts runs/vitb_f4/ckpt.pt --min-area runs/vitb_f4/min_area.json --out runs/sub_vitb_f4/masks --csv submissions/sub01_vitb_f4.csv",
+ "flip_tta": true,
+ "weights": [
+  1.0
+ ],
+ "min_area": [
+  0,
+  0,
+  200,
+  0,
+  6,
+  100,
+  50,
+  200,
+  50,
+  100,
+  200,
+  6,
+  12,
+  50,
+  100,
+  25
+ ],
+ "models": [
+  {
+   "ckpt": "runs/vitb_f4/ckpt.pt",
+   "train_args": {
+    "name": "vitb_f4",
+    "backbone": "vit_base_patch16_dinov3.lvd1689m",
+    "fold": 4,
+    "epochs": 30,
+    "batch": 8,
+    "lr": 0.001,
+    "enc_lr": 0.0001,
+    "layer_decay": 0.8,
+    "wd": 0.05,
+    "drop_path": 0.1,
+    "vit_scale": 1.0,
+    "lovasz": 1.0,
+    "aux": 0.4,
+    "haze_p": 0.3,
+    "scale": null,
+    "ema": 0.999,
+    "warmup": 1.0,
+    "eval_every": 2,
+    "workers": 12,
+    "seed": 0,
+    "init": "",
+    "max_iters": 0
+   }
+  }
+ ],
+ "note": "manifest written after the fact from the saved checkpoint, queue log and min_area.json"
+}

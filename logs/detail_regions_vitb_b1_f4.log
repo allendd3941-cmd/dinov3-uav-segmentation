@@ -1,0 +1,4 @@
+800 images | prediction 0.7684 | boundary pixels 0.126
+speckle   : share of pixels 0.145  pixel error rate 0.159  share of all wrong pixels 0.602 | fixed -> 0.9143 | only its errors left -> 0.8325
+edge band : share of pixels 0.147  pixel error rate 0.072  share of all wrong pixels 0.246 | fixed -> 0.8123 | only its errors left -> 0.9345
+interior  : share of pixels 0.708  pixel error rate 0.024  share of all wrong pixels 0.152 | fixed -> 0.7856 | only its errors left -> 0.9680

@@ -1,0 +1,4 @@
+prediction                                 speckle error  wrong class set  wrong arrangement
+runs/vitb_b2_e80_f4/trainview_pred                0.1046           0.0036             0.1010
+reference: 7x7 majority class                     0.3023
+reference: label 4 px to the left                 0.4492

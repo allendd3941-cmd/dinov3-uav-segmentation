@@ -1,0 +1,23 @@
+config {"name": "vitb_refine4_overfit64", "backbone": "vit_base_patch16_dinov3.lvd1689m", "fold": 4, "epochs": 80, "batch": 4, "lr": 0.002, "enc_lr": 0.0001, "layer_decay": 0.8, "wd": 0.05, "drop_path": 0.1, "vit_scale": 1.5, "vit_jitter": null, "cnn": "", "cnn_scale": 2.0, "ohem": 0.0, "lovasz": 1.0, "aux": 0.4, "haze_p": 0.3, "scale": null, "ema": 0.99, "warmup": 1.0, "eval_every": 10, "workers": 4, "seed": 0, "refine": 4, "refine_width": 64, "freeze_base": true, "subset": 64, "no_aug": true, "init": "runs/vitb_e80_s15ft_f4/ckpt.pt", "grad_ckpt": false, "max_iters": 0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+init _IncompatibleKeys(missing_keys=['refine.0.0.weight', 'refine.0.1.weight', 'refine.0.1.bias', 'refine.0.1.running_mean', 'refine.0.1.running_var', 'refine.1.body.0.weight', 'refine.1.body.1.weight', 'refine.1.body.1.bias', 'refine.1.body.1.running_mean', 'refine.1.body.1.running_var', 'refine.1.body.3.weight', 'refine.1.body.4.weight', 'refine.1.body.4.bias', 'refine.1.body.4.running_mean', 'refine.1.body.4.running_var', 'refine.2.body.0.weight', 'refine.2.body.1.weight', 'refine.2.body.1.bias', 'refine.2.body.1.running_mean', 'refine.2.body.1.running_var', 'refine.2.body.3.weight', 'refine.2.body.4.weight', 'refine.2.body.4.bias', 'refine.2.body.4.running_mean', 'refine.2.body.4.running_var', 'refine.3.body.0.weight', 'refine.3.body.1.weight', 'refine.3.body.1.bias', 'refine.3.body.1.running_mean', 'refine.3.body.1.running_var', 'refine.3.body.3.weight', 'refine.3.body.4.weight', 'refine.3.body.4.bias', 'refine.3.body.4.running_mean', 'refine.3.body.4.running_var', 'refine.4.body.0.weight', 'refine.4.body.1.weight', 'refine.4.body.1.bias', 'refine.4.body.1.running_mean', 'refine.4.body.1.running_var', 'refine.4.body.3.weight', 'refine.4.body.4.weight', 'refine.4.body.4.bias', 'refine.4.body.4.running_mean', 'refine.4.body.4.running_var', 'refine.5.weight', 'refine.5.bias'], unexpected_keys=[])
+params 91.0M (ViT 85.6M)
+EVAL ep 10 | val comp 0.7930 (old-400 split 0.7977) X 0.7291 FA 0.0379 miss 0.0750 | cell mIoU 0.8583 acc 0.9640 | train-view comp 0.8454 cell 0.9416
+     IoU when present per class: [0.948, 0.888, 0.887, 0.771, 0.806, 0.67, 0.805, 0.602, 0.642, 0.627, 0.591, 0.633, 0.621, 0.77, 0.41, 0.427]
+EVAL ep 20 | val comp 0.7925 (old-400 split 0.7972) X 0.7285 FA 0.0379 miss 0.0751 | cell mIoU 0.8581 acc 0.9640 | train-view comp 0.8509 cell 0.9425
+     IoU when present per class: [0.948, 0.887, 0.887, 0.771, 0.806, 0.669, 0.805, 0.602, 0.641, 0.625, 0.591, 0.631, 0.62, 0.769, 0.404, 0.425]
+EVAL ep 30 | val comp 0.7920 (old-400 split 0.7970) X 0.7279 FA 0.0382 miss 0.0749 | cell mIoU 0.8575 acc 0.9639 | train-view comp 0.8540 cell 0.9432
+     IoU when present per class: [0.948, 0.887, 0.887, 0.771, 0.806, 0.669, 0.805, 0.601, 0.641, 0.624, 0.59, 0.63, 0.619, 0.768, 0.399, 0.423]
+EVAL ep 40 | val comp 0.7912 (old-400 split 0.7960) X 0.7269 FA 0.0385 miss 0.0763 | cell mIoU 0.8573 acc 0.9639 | train-view comp 0.8593 cell 0.9451
+     IoU when present per class: [0.948, 0.887, 0.887, 0.771, 0.806, 0.669, 0.805, 0.6, 0.639, 0.622, 0.588, 0.628, 0.617, 0.768, 0.393, 0.421]
+EVAL ep 50 | val comp 0.7907 (old-400 split 0.7954) X 0.7262 FA 0.0388 miss 0.0764 | cell mIoU 0.8569 acc 0.9638 | train-view comp 0.8645 cell 0.9457
+     IoU when present per class: [0.948, 0.887, 0.886, 0.77, 0.805, 0.669, 0.805, 0.599, 0.637, 0.621, 0.587, 0.627, 0.616, 0.767, 0.39, 0.42]
+EVAL ep 60 | val comp 0.7897 (old-400 split 0.7950) X 0.7253 FA 0.0399 miss 0.0758 | cell mIoU 0.8562 acc 0.9636 | train-view comp 0.8704 cell 0.9476
+     IoU when present per class: [0.948, 0.887, 0.885, 0.77, 0.805, 0.668, 0.805, 0.598, 0.636, 0.619, 0.586, 0.626, 0.614, 0.766, 0.388, 0.419]
+EVAL ep 70 | val comp 0.7881 (old-400 split 0.7934) X 0.7241 FA 0.0425 miss 0.0760 | cell mIoU 0.8556 acc 0.9635 | train-view comp 0.8752 cell 0.9496
+     IoU when present per class: [0.948, 0.886, 0.885, 0.769, 0.804, 0.668, 0.804, 0.596, 0.633, 0.618, 0.584, 0.623, 0.612, 0.765, 0.385, 0.418]
+EVAL ep 80 | val comp 0.7920 (old-400 split 0.7967) X 0.7277 FA 0.0376 miss 0.0756 | cell mIoU 0.8542 acc 0.9637 | train-view comp 0.8779 cell 0.9517
+     IoU when present per class: [0.949, 0.887, 0.887, 0.773, 0.808, 0.672, 0.808, 0.6, 0.638, 0.622, 0.589, 0.631, 0.617, 0.772, 0.383, 0.419]
+HAZE dust: clean 0.7931 -> synthetic 0.7740 (n=100)
+HAZE fog: clean 0.7918 -> synthetic 0.7453 (n=100)
+done in 14.1 min

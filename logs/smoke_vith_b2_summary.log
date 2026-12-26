@@ -1,0 +1,4 @@
+SMOKE vith_b2: OK | peak GPU memory 26325 MiB | 0.300 s/iteration
+SMOKE vith_b2_s15: OK | peak GPU memory 26799 MiB | 0.610 s/iteration
+SMOKE vith_b1_s20: OK | peak GPU memory 28367 MiB | 0.640 s/iteration
+SMOKE finished

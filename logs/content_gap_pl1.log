@@ -1,0 +1,17 @@
+validation: 800 images, score 0.8191; speckle fraction of prediction vs ground truth: 0.1243 vs 0.1455, r = 0.961
+per-image score ~ content features: cross-validated R^2 = 0.382
+coefficients: intercept 0.9695, speckle fraction -0.0556, edge-band fraction -0.0044, classes predicted -0.0068, classes < 200 px -0.0473, classes 200-1000 px -0.0311
+group                            n   speckle fraction edge-band fraction  classes predicted   classes < 200 px classes 200-1000 p  predicted score
+validation (fold 4)            800             0.1243             0.1379            10.8550             0.6987             1.1712           0.8191  (actual 0.8191)
+test 4000-4199                 200             0.1222             0.1299            11.5450             1.1400             1.7550           0.7755
+test 4200-4399                 200             0.1207             0.1394            10.3700             0.4950             1.1700           0.8322
+test 4400-4599                 200             0.1337             0.1432            10.2700             0.5900             1.0250           0.8322
+test 4600-4799                 200             0.1391             0.1461            11.4200             0.5800             1.3100           0.8157
+test 4800-4899 (dust)          100             0.1229             0.1392            11.0600             0.2900             1.0200           0.8418
+test 4900-4999 (fog)           100             0.1116             0.1305            10.9700             0.4700             1.0100           0.8349
+test, all                     1000             0.1266             0.1387            10.9240             0.6370             1.2550           0.8188
+validation ids 0-799           160             0.1158             0.1219             9.7562             0.5938             1.1500           0.8327  (actual 0.8564)
+validation ids 800-1599        160             0.1377             0.1518            11.5000             0.8250             1.3625           0.8020  (actual 0.8146)
+validation ids 1600-2399       160             0.1278             0.1467            12.1188             0.8375             1.2063           0.8026  (actual 0.7736)
+validation ids 2400-3199       160             0.1136             0.1341            11.2063             0.6500             1.3188           0.8150  (actual 0.7951)
+validation ids 3200-3999       160             0.1267             0.1350             9.6937             0.5875             0.8187           0.8430  (actual 0.8558)

@@ -1,0 +1,4 @@
+scales [1.0]: fold 4 ensemble of 1: comp 0.8201 X 0.7613 FA 0.0242 miss 0.0622
+scales [1.0 1.15]: fold 4 ensemble of 1: comp 0.8210 X 0.7610 FA 0.0202 miss 0.0641
+scales [0.85 1.0 1.15]: fold 4 ensemble of 1: comp 0.8204 X 0.7608 FA 0.0219 miss 0.0633
+scales [1.0 1.15 1.3]: fold 4 ensemble of 1: comp 0.8212 X 0.7604 FA 0.0177 miss 0.0657

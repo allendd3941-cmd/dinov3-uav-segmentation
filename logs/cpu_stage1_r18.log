@@ -1,0 +1,5 @@
+EVAL {"epoch": 1, "minutes": 6.301083223025004, "train_loss": 1.39279101173083, "val_kl": 0.7128728127479553, "comp_miou_bilinear_up": 0.4531089156449468, "dataset_miou": 0.2652748886130756}
+EVAL {"epoch": 2, "minutes": 13.358327929178873, "train_loss": 0.7653274415930112, "val_kl": 0.6184449595212936, "comp_miou_bilinear_up": 0.4551694642388884, "dataset_miou": 0.3317954244355359}
+EVAL {"epoch": 3, "minutes": 20.821762597560884, "train_loss": 0.6484296139081319, "val_kl": 0.5198746975138784, "comp_miou_bilinear_up": 0.47992605866834637, "dataset_miou": 0.3826084726804706}
+EVAL {"epoch": 4, "minutes": 29.61927455663681, "train_loss": 0.5812533139189084, "val_kl": 0.4846539301611483, "comp_miou_bilinear_up": 0.481492616652895, "dataset_miou": 0.4137624121331953}
+EVAL {"epoch": 5, "minutes": 38.37131533622742, "train_loss": 0.5410603792468707, "val_kl": 0.49729921130463484, "comp_miou_bilinear_up": 0.4711643478167575, "dataset_miou": 0.4333866262131283}

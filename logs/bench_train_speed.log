@@ -1,0 +1,23 @@
+torch 2.15.0+cu132 | NVIDIA GeForce RTX 5090 | vit_large_patch16_dinov3.lvd1689m | batch 8 | ViT scale 1.0
+variant                 s/it   img/s  vs base  peak GB 1st step s     forward       loss   backward  clip+step        ema
+baseline               0.499    16.0    1.00x     18.1        2.7        26%         4%        66%         3%         1% 
+fused_adamw            0.493    16.2    1.01x     18.1        0.5        26%         4%        67%         2%         1% 
+no_grad_ckpt         failed: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.86 GiB. GPU 0 has a total capacity of 31.36 GiB of which 1.28 GiB is free. Including non-PyTorch memory, this 
+no_channels_last       0.555    14.4    0.90x     18.9        4.4        27%         4%        66%         3%         1% 
+no_tf32                0.501    16.0    1.00x     18.1        2.5        26%         4%        66%         3%         1% 
+no_cudnn_benchmark     0.501    16.0    1.00x     18.1        0.5        26%         4%        66%         3%         1% 
+no_sdpa                1.142     7.0    0.44x     18.1        1.1        26%         2%        70%         1%         0% 
+/opt/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+compile                0.426    18.8    1.17x     17.8       51.6        21%         5%        69%         4%         1% 
+data loader, 8 workers: 418.4 img/s
+data loader, 12 workers: 271.1 img/s
+data loader, 16 workers: 234.4 img/s
+torch 2.15.0+cu132 | NVIDIA GeForce RTX 5090 | vit_large_patch16_dinov3.lvd1689m | batch 8 | ViT scale 1.5
+variant                 s/it   img/s  vs base  peak GB 1st step s     forward       loss   backward  clip+step        ema
+baseline               1.178     6.8    1.00x     20.2        3.5        26%         2%        71%         1%         0% 
+fused_adamw            1.175     6.8    1.00x     20.1        1.2        26%         2%        71%         1%         0% 
+no_grad_ckpt         failed: OutOfMemoryError: CUDA out of memory. Tried to allocate 268.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 158.50 MiB is free. Including non-PyTorch memory, t
+/opt/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+compile                0.928     8.6    1.27x     19.7       44.1        23%         2%        73%         2%         0% 

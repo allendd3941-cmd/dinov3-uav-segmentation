@@ -1,0 +1,84 @@
+{
+ "csv": "submissions/sub09_vitl_b2_s20pl_all.csv",
+ "sha256": "5baca68e9a390c9a28396a3417a66e2d4b18f6fd56886b0dcb9e8aef7372fbce",
+ "created": "2026-12-09 12:25:14",
+ "git_commit": "da2ffea461d83c9d100ef17d5f225df3e056ae4a",
+ "command": "python code/infer.py --ckpts runs/vitl_b2_s20pl_all/ckpt.pt --vit-scales 1.0 1.15 1.3 --eiou-gate runs/vitl_pl1_ms_f4/eiou_gate.json --out runs/sub09_vitl_b2_s20pl_all/masks --csv submissions/sub09_vitl_b2_s20pl_all.csv --batch 1",
+ "flip_tta": true,
+ "vit_scale_factors": [
+  [
+   1.0,
+   1.15,
+   1.3
+  ]
+ ],
+ "weights": [
+  1.0
+ ],
+ "min_area": null,
+ "eiou_gate": [
+  0,
+  0,
+  3,
+  3,
+  6,
+  3,
+  3,
+  12,
+  3,
+  3,
+  3,
+  3,
+  6,
+  3,
+  3,
+  3
+ ],
+ "models": [
+  {
+   "ckpt": "runs/vitl_b2_s20pl_all/ckpt.pt",
+   "train_args": {
+    "name": "vitl_b2_s20pl_all",
+    "backbone": "vit_large_patch16_dinov3.lvd1689m",
+    "fold": -1,
+    "epochs": 6,
+    "batch": 4,
+    "lr": 0.00025,
+    "enc_lr": 1.5e-05,
+    "layer_decay": 0.9,
+    "wd": 0.05,
+    "drop_path": 0.2,
+    "vit_scale": 2.0,
+    "vit_jitter": null,
+    "cnn": "",
+    "cnn_scale": 2.0,
+    "cnn_level": 2,
+    "vflip": false,
+    "rot90": false,
+    "speckle_weight": 1.0,
+    "val_chunk": 20,
+    "ohem": 0.0,
+    "lovasz": 1.0,
+    "aux": 0.4,
+    "haze_p": 0.3,
+    "scale": null,
+    "ema": 0.999,
+    "warmup": 1.0,
+    "eval_every": 2,
+    "workers": 12,
+    "seed": 0,
+    "refine": 0,
+    "refine_width": 64,
+    "freeze_base": false,
+    "pseudo_test": "runs/pseudo/ens_b2_all_test_t90",
+    "pseudo_val": "",
+    "subset": 0,
+    "no_aug": false,
+    "init": "runs/vitl_b2_pl_all/ckpt.pt",
+    "compile": false,
+    "grad_ckpt": true,
+    "max_iters": 0
+   }
+  }
+ ]
+}

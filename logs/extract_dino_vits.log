@@ -1,0 +1,21 @@
+train 0
+train 200
+train 400
+train 600
+train 800
+train 1000
+train 1200
+train 1400
+train 1600
+train 1800
+train 2000
+train 2200
+train 2400
+train 2600
+train 2800
+train 3000
+train 3200
+train 3400
+train 3600
+train 3800
+saved runs/cache/dino_vits_train.npy (4000, 43, 57, 384)

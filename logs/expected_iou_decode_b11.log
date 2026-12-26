@@ -1,0 +1,12 @@
+800 images, temperature 1.0, 3 iterations
+argmax          : raw 0.8168 (X 0.7555, FA 0.0208) | gate on own area: 0.8177 (X 0.7540) | gate on expected area: 0.8163 (X 0.7527) | gate on argmax area: 0.8177 (X 0.7540)
+exclusive U^1.0 : raw 0.7199 (X 0.7620, FA 0.3913) | gate on own area: 0.7820 (X 0.7293) | gate on expected area: 0.8169 (X 0.7555) | gate on argmax area: 0.8196 (X 0.7572)
+overlap         : raw 0.7569 (X 0.7628, FA 0.2585) | gate on own area: 0.8124 (X 0.7536) | gate on expected area: 0.8174 (X 0.7563) | gate on argmax area: 0.8202 (X 0.7580)
+800 images, temperature 1.5, 3 iterations
+argmax          : raw 0.8168 (X 0.7555, FA 0.0208) | gate on own area: 0.8177 (X 0.7540) | gate on expected area: 0.8160 (X 0.7528) | gate on argmax area: 0.8177 (X 0.7540)
+exclusive U^1.0 : raw 0.7168 (X 0.7623, FA 0.4038) | gate on own area: 0.7700 (X 0.7299) | gate on expected area: 0.8159 (X 0.7553) | gate on argmax area: 0.8196 (X 0.7572)
+overlap         : raw 0.7575 (X 0.7635, FA 0.2585) | gate on own area: 0.8108 (X 0.7524) | gate on expected area: 0.8167 (X 0.7562) | gate on argmax area: 0.8204 (X 0.7583)
+800 images, temperature 1.0, 1 iterations
+argmax          : raw 0.8168 (X 0.7555, FA 0.0208) | gate on own area: 0.8177 (X 0.7540) | gate on expected area: 0.8163 (X 0.7527) | gate on argmax area: 0.8177 (X 0.7540)
+exclusive U^1.0 : raw 0.7345 (X 0.7614, FA 0.3366) | gate on own area: 0.7666 (X 0.7256) | gate on expected area: 0.8168 (X 0.7551) | gate on argmax area: 0.8192 (X 0.7566)
+overlap         : raw 0.7575 (X 0.7635, FA 0.2585) | gate on own area: 0.7938 (X 0.7501) | gate on expected area: 0.8177 (X 0.7568) | gate on argmax area: 0.8205 (X 0.7584)

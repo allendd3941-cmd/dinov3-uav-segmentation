@@ -1,0 +1,10 @@
+regression check: held-out validation half true 0.7536 predicted 0.7599
+regression check: held-out validation half true 0.7383 predicted 0.7265
+validation score 0.7459 (flip TTA, argmax)
+   predicted test 4000-4199   0.7505
+   predicted test 4200-4399   0.7091
+   predicted test 4400-4599   0.7547
+   predicted test 4600-4799   0.7058
+   predicted test dust        0.7362
+   predicted test fog         0.6884
+predicted test score (all 1000): 0.7265   | validation by weather block: 0.781 0.727 0.681 0.795

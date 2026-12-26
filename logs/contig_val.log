@@ -1,0 +1,17 @@
+contiguous split: 800 images, score 0.7286 | interleaved split (B1): 800 images, score 0.7458
+score by position inside the 200-frame validation run (frames since the last training frame):
+    1- 20: 0.6794 (n=80)
+   21- 40: 0.6993 (n=80)
+   41- 60: 0.7357 (n=80)
+   61- 80: 0.7341 (n=80)
+   81-100: 0.6924 (n=80) | same images, model trained with interleaved blocks (B1): 0.6922 vs 0.6924 (n=80)
+  101-120: 0.7169 (n=80)
+  121-140: 0.8081 (n=80)
+  141-160: 0.7397 (n=80)
+  161-180: 0.7241 (n=80)
+  181-200: 0.7562 (n=80) | same images, model trained with interleaved blocks (B1): 0.7556 vs 0.7562 (n=80)
+shared images: 160; B1 0.7239, contiguous-split model 0.7243, difference +0.0004 (s.e. 0.0026)
+  weather segment 0: contiguous-split score 0.7559; shared images B1 0.7037 vs contiguous 0.7048
+  weather segment 1: contiguous-split score 0.7281; shared images B1 0.7091 vs contiguous 0.7128
+  weather segment 2: contiguous-split score 0.6895; shared images B1 0.6771 vs contiguous 0.6692
+  weather segment 3: contiguous-split score 0.7407; shared images B1 0.8056 vs contiguous 0.8104

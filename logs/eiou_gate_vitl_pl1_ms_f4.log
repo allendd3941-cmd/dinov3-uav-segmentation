@@ -1,0 +1,3 @@
+n = 800 | expected-IoU decoding, no gate: comp 0.7358  X 0.7604  FA 0.3294  miss 0.0491
+expected-IoU decoding + gate, 2-fold CV: comp 0.8214  X 0.7567  FA 0.0071  miss 0.0778
+gate (tuned on all):  [0, 0, 3, 3, 6, 3, 3, 12, 3, 3, 3, 3, 6, 3, 3, 3]

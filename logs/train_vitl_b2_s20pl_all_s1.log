@@ -1,0 +1,80 @@
+config {"name": "vitl_b2_s20pl_all_s1", "backbone": "vit_large_patch16_dinov3.lvd1689m", "fold": -1, "epochs": 6, "batch": 4, "lr": 0.00025, "enc_lr": 1.5e-05, "layer_decay": 0.9, "wd": 0.05, "drop_path": 0.2, "vit_scale": 2.0, "vit_jitter": null, "cnn": "", "cnn_scale": 2.0, "cnn_level": 2, "vflip": false, "rot90": false, "speckle_weight": 1.0, "val_chunk": 20, "ohem": 0.0, "lovasz": 1.0, "aux": 0.4, "haze_p": 0.3, "scale": null, "ema": 0.999, "warmup": 1.0, "eval_every": 2, "workers": 12, "seed": 1, "refine": 0, "refine_width": 64, "freeze_base": false, "pseudo_test": "runs/pseudo/ens_b2s1_all_test_t90", "pseudo_val": "", "subset": 0, "no_aug": false, "init": "runs/vitl_b2_pl_all_s1/ckpt.pt", "compile": false, "grad_ckpt": true, "max_iters": 0}
+training images: 5000
+init <All keys matched successfully>
+params 308.4M (ViT 303.1M)
+ep 1 it 100/1250 loss 0.2425 ce 0.0578 lov 0.1184 aux 0.1656 | 2.0 min
+ep 1 it 200/1250 loss 0.2440 ce 0.0585 lov 0.1187 aux 0.1668 | 4.1 min
+ep 1 it 300/1250 loss 0.2473 ce 0.0598 lov 0.1205 aux 0.1677 | 6.1 min
+ep 1 it 400/1250 loss 0.2487 ce 0.0599 lov 0.1213 aux 0.1687 | 8.1 min
+ep 1 it 500/1250 loss 0.2517 ce 0.0605 lov 0.1232 aux 0.1701 | 10.1 min
+ep 1 it 600/1250 loss 0.2501 ce 0.0602 lov 0.1222 aux 0.1693 | 12.1 min
+ep 1 it 700/1250 loss 0.2515 ce 0.0606 lov 0.1229 aux 0.1701 | 14.1 min
+ep 1 it 800/1250 loss 0.2523 ce 0.0610 lov 0.1232 aux 0.1705 | 16.1 min
+ep 1 it 900/1250 loss 0.2525 ce 0.0609 lov 0.1236 aux 0.1699 | 18.1 min
+ep 1 it 1000/1250 loss 0.2532 ce 0.0610 lov 0.1243 aux 0.1697 | 20.1 min
+ep 1 it 1100/1250 loss 0.2521 ce 0.0607 lov 0.1238 aux 0.1689 | 22.1 min
+ep 1 it 1200/1250 loss 0.2531 ce 0.0609 lov 0.1246 aux 0.1691 | 24.1 min
+ep 2 it 100/1250 loss 0.2498 ce 0.0587 lov 0.1265 aux 0.1616 | 27.1 min
+ep 2 it 200/1250 loss 0.2506 ce 0.0595 lov 0.1256 aux 0.1635 | 29.2 min
+ep 2 it 300/1250 loss 0.2552 ce 0.0612 lov 0.1276 aux 0.1659 | 31.2 min
+ep 2 it 400/1250 loss 0.2596 ce 0.0629 lov 0.1292 aux 0.1686 | 33.2 min
+ep 2 it 500/1250 loss 0.2585 ce 0.0629 lov 0.1280 aux 0.1688 | 35.2 min
+ep 2 it 600/1250 loss 0.2592 ce 0.0632 lov 0.1283 aux 0.1692 | 37.2 min
+ep 2 it 700/1250 loss 0.2583 ce 0.0630 lov 0.1276 aux 0.1692 | 39.2 min
+ep 2 it 800/1250 loss 0.2594 ce 0.0633 lov 0.1281 aux 0.1700 | 41.2 min
+ep 2 it 900/1250 loss 0.2606 ce 0.0635 lov 0.1290 aux 0.1705 | 43.2 min
+ep 2 it 1000/1250 loss 0.2608 ce 0.0637 lov 0.1289 aux 0.1704 | 45.2 min
+ep 2 it 1100/1250 loss 0.2605 ce 0.0633 lov 0.1291 aux 0.1701 | 47.2 min
+ep 2 it 1200/1250 loss 0.2603 ce 0.0632 lov 0.1293 aux 0.1698 | 49.2 min
+EVAL ep 2 | no validation fold | train-view comp 0.8775 cell 0.9604
+ep 3 it 100/1250 loss 0.2641 ce 0.0632 lov 0.1325 aux 0.1711 | 52.5 min
+ep 3 it 200/1250 loss 0.2618 ce 0.0640 lov 0.1288 aux 0.1727 | 54.5 min
+ep 3 it 300/1250 loss 0.2607 ce 0.0647 lov 0.1271 aux 0.1723 | 56.5 min
+ep 3 it 400/1250 loss 0.2580 ce 0.0641 lov 0.1253 aux 0.1718 | 58.5 min
+ep 3 it 500/1250 loss 0.2604 ce 0.0637 lov 0.1284 aux 0.1708 | 60.5 min
+ep 3 it 600/1250 loss 0.2599 ce 0.0637 lov 0.1280 aux 0.1707 | 62.5 min
+ep 3 it 700/1250 loss 0.2578 ce 0.0630 lov 0.1269 aux 0.1698 | 64.5 min
+ep 3 it 800/1250 loss 0.2593 ce 0.0643 lov 0.1269 aux 0.1703 | 66.5 min
+ep 3 it 900/1250 loss 0.2585 ce 0.0636 lov 0.1269 aux 0.1698 | 68.5 min
+ep 3 it 1000/1250 loss 0.2580 ce 0.0635 lov 0.1265 aux 0.1702 | 70.5 min
+ep 3 it 1100/1250 loss 0.2581 ce 0.0634 lov 0.1267 aux 0.1700 | 72.5 min
+ep 3 it 1200/1250 loss 0.2579 ce 0.0634 lov 0.1264 aux 0.1702 | 74.5 min
+ep 4 it 100/1250 loss 0.2652 ce 0.0653 lov 0.1309 aux 0.1726 | 77.6 min
+ep 4 it 200/1250 loss 0.2551 ce 0.0626 lov 0.1237 aux 0.1717 | 79.6 min
+ep 4 it 300/1250 loss 0.2570 ce 0.0625 lov 0.1259 aux 0.1712 | 81.6 min
+ep 4 it 400/1250 loss 0.2555 ce 0.0619 lov 0.1253 aux 0.1707 | 83.6 min
+ep 4 it 500/1250 loss 0.2536 ce 0.0615 lov 0.1244 aux 0.1695 | 85.6 min
+ep 4 it 600/1250 loss 0.2525 ce 0.0613 lov 0.1237 aux 0.1688 | 87.6 min
+ep 4 it 700/1250 loss 0.2511 ce 0.0607 lov 0.1230 aux 0.1684 | 89.6 min
+ep 4 it 800/1250 loss 0.2494 ce 0.0600 lov 0.1224 aux 0.1675 | 91.6 min
+ep 4 it 900/1250 loss 0.2498 ce 0.0599 lov 0.1227 aux 0.1678 | 93.6 min
+ep 4 it 1000/1250 loss 0.2504 ce 0.0600 lov 0.1231 aux 0.1680 | 95.6 min
+ep 4 it 1100/1250 loss 0.2502 ce 0.0604 lov 0.1224 aux 0.1684 | 97.6 min
+ep 4 it 1200/1250 loss 0.2513 ce 0.0614 lov 0.1222 aux 0.1691 | 99.6 min
+EVAL ep 4 | no validation fold | train-view comp 0.8785 cell 0.9610
+ep 5 it 100/1250 loss 0.2378 ce 0.0564 lov 0.1162 aux 0.1631 | 102.9 min
+ep 5 it 200/1250 loss 0.2474 ce 0.0590 lov 0.1220 aux 0.1661 | 104.9 min
+ep 5 it 300/1250 loss 0.2468 ce 0.0592 lov 0.1206 aux 0.1676 | 106.9 min
+ep 5 it 400/1250 loss 0.2447 ce 0.0587 lov 0.1190 aux 0.1674 | 108.9 min
+ep 5 it 500/1250 loss 0.2473 ce 0.0600 lov 0.1198 aux 0.1687 | 110.9 min
+ep 5 it 600/1250 loss 0.2462 ce 0.0594 lov 0.1197 aux 0.1676 | 112.9 min
+ep 5 it 700/1250 loss 0.2469 ce 0.0595 lov 0.1201 aux 0.1680 | 114.9 min
+ep 5 it 800/1250 loss 0.2507 ce 0.0626 lov 0.1198 aux 0.1708 | 116.9 min
+ep 5 it 900/1250 loss 0.2493 ce 0.0617 lov 0.1197 aux 0.1699 | 118.9 min
+ep 5 it 1000/1250 loss 0.2490 ce 0.0615 lov 0.1196 aux 0.1700 | 120.9 min
+ep 5 it 1100/1250 loss 0.2481 ce 0.0610 lov 0.1194 aux 0.1693 | 122.9 min
+ep 5 it 1200/1250 loss 0.2478 ce 0.0607 lov 0.1193 aux 0.1694 | 125.0 min
+ep 6 it 100/1250 loss 0.2421 ce 0.0583 lov 0.1174 aux 0.1660 | 128.0 min
+ep 6 it 200/1250 loss 0.2414 ce 0.0582 lov 0.1166 aux 0.1663 | 130.0 min
+ep 6 it 300/1250 loss 0.2395 ce 0.0577 lov 0.1158 aux 0.1648 | 132.0 min
+ep 6 it 400/1250 loss 0.2419 ce 0.0580 lov 0.1177 aux 0.1656 | 134.0 min
+ep 6 it 500/1250 loss 0.2441 ce 0.0588 lov 0.1186 aux 0.1667 | 136.0 min
+ep 6 it 600/1250 loss 0.2439 ce 0.0587 lov 0.1184 aux 0.1670 | 138.0 min
+ep 6 it 700/1250 loss 0.2433 ce 0.0584 lov 0.1182 aux 0.1668 | 140.0 min
+ep 6 it 800/1250 loss 0.2446 ce 0.0588 lov 0.1186 aux 0.1680 | 142.0 min
+ep 6 it 900/1250 loss 0.2450 ce 0.0591 lov 0.1187 aux 0.1681 | 144.1 min
+ep 6 it 1000/1250 loss 0.2451 ce 0.0590 lov 0.1189 aux 0.1680 | 146.1 min
+ep 6 it 1100/1250 loss 0.2436 ce 0.0585 lov 0.1182 aux 0.1673 | 148.1 min
+ep 6 it 1200/1250 loss 0.2434 ce 0.0584 lov 0.1181 aux 0.1673 | 150.1 min
+EVAL ep 6 | no validation fold | train-view comp 0.8800 cell 0.9615
+done in 151.3 min

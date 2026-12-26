@@ -1,0 +1,17 @@
+all planned steps, without test pseudo-labels
+   final validation (fold 4): median 0.792  5%-95% 0.781-0.805
+   public LB: median 0.753  5%-95% 0.735-0.772
+   P(LB > 0.8) = 0.0%
+   P(LB > 0.78) = 1.0%
+   P(LB > 0.7517) = 55.9%
+   P(LB > 0.7377) = 92.0%
+   P(LB > 0.7039) = 100.0%
+all planned steps + test pseudo-labels (needs consent)
+   final validation (fold 4): median 0.792  5%-95% 0.781-0.805
+   public LB: median 0.764  5%-95% 0.744-0.785
+   P(LB > 0.8) = 0.2%
+   P(LB > 0.78) = 10.6%
+   P(LB > 0.7517) = 84.8%
+   P(LB > 0.7377) = 98.6%
+   P(LB > 0.7039) = 100.0%
+figure: fig/mc_exec.png

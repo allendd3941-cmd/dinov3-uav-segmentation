@@ -1,0 +1,156 @@
+config {"name": "vitb_s15_f4", "backbone": "vit_base_patch16_dinov3.lvd1689m", "fold": 4, "epochs": 30, "batch": 8, "lr": 0.001, "enc_lr": 0.0001, "layer_decay": 0.8, "wd": 0.05, "drop_path": 0.1, "vit_scale": 1.5, "lovasz": 1.0, "aux": 0.4, "haze_p": 0.3, "scale": null, "ema": 0.999, "warmup": 1.0, "eval_every": 2, "workers": 12, "seed": 0, "init": "", "max_iters": 0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params 90.7M (ViT 85.6M)
+ep 1 it 100/400 loss 3.1315 ce 1.8478 lov 0.6878 aux 1.4899 | 0.7 min
+ep 1 it 200/400 loss 2.6277 ce 1.5026 lov 0.6469 aux 1.1957 | 1.4 min
+ep 1 it 300/400 loss 2.3223 ce 1.2860 lov 0.6201 aux 1.0404 | 2.0 min
+ep 1 it 400/400 loss 2.1172 ce 1.1440 lov 0.5963 aux 0.9423 | 2.7 min
+ep 2 it 100/400 loss 1.4161 ce 0.6603 lov 0.5067 aux 0.6227 | 3.4 min
+ep 2 it 200/400 loss 1.3542 ce 0.6205 lov 0.4965 aux 0.5931 | 4.0 min
+ep 2 it 300/400 loss 1.3178 ce 0.5940 lov 0.4944 aux 0.5736 | 4.7 min
+ep 2 it 400/400 loss 1.2744 ce 0.5665 lov 0.4865 aux 0.5538 | 5.4 min
+EVAL ep 2 | val comp 0.5907 (old-400 split 0.6170) X 0.4624 FA 0.0698 miss 0.2658 | cell mIoU 0.5783 acc 0.8920 | train-view comp 0.5862 cell 0.5876
+     IoU when present per class: [0.848, 0.738, 0.755, 0.521, 0.597, 0.437, 0.651, 0.306, 0.336, 0.0, 0.18, 0.209, 0.28, 0.527, 0.0, 0.0]
+ep 3 it 100/400 loss 1.1038 ce 0.4684 lov 0.4450 aux 0.4762 | 6.3 min
+ep 3 it 200/400 loss 1.0843 ce 0.4523 lov 0.4470 aux 0.4625 | 7.0 min
+ep 3 it 300/400 loss 1.0638 ce 0.4421 lov 0.4399 aux 0.4547 | 7.6 min
+ep 3 it 400/400 loss 1.0422 ce 0.4295 lov 0.4345 aux 0.4454 | 8.3 min
+ep 4 it 100/400 loss 0.9670 ce 0.3820 lov 0.4211 aux 0.4097 | 9.0 min
+ep 4 it 200/400 loss 0.9465 ce 0.3742 lov 0.4106 aux 0.4041 | 9.6 min
+ep 4 it 300/400 loss 0.9241 ce 0.3618 lov 0.4051 aux 0.3930 | 10.3 min
+ep 4 it 400/400 loss 0.9139 ce 0.3565 lov 0.4022 aux 0.3880 | 11.0 min
+EVAL ep 4 | val comp 0.6479 (old-400 split 0.6664) X 0.5357 FA 0.0553 miss 0.1966 | cell mIoU 0.6702 acc 0.9188 | train-view comp 0.6535 cell 0.6918
+     IoU when present per class: [0.878, 0.786, 0.793, 0.596, 0.655, 0.478, 0.693, 0.354, 0.4, 0.346, 0.33, 0.388, 0.344, 0.594, 0.0, 0.0]
+ep 5 it 100/400 loss 0.8479 ce 0.3218 lov 0.3823 aux 0.3596 | 11.9 min
+ep 5 it 200/400 loss 0.8514 ce 0.3231 lov 0.3834 aux 0.3621 | 12.6 min
+ep 5 it 300/400 loss 0.8481 ce 0.3195 lov 0.3851 aux 0.3588 | 13.2 min
+ep 5 it 400/400 loss 0.8407 ce 0.3165 lov 0.3818 aux 0.3563 | 13.9 min
+ep 6 it 100/400 loss 0.7853 ce 0.2827 lov 0.3707 aux 0.3297 | 14.6 min
+ep 6 it 200/400 loss 0.7931 ce 0.2890 lov 0.3700 aux 0.3353 | 15.2 min
+ep 6 it 300/400 loss 0.7835 ce 0.2848 lov 0.3652 aux 0.3337 | 15.9 min
+ep 6 it 400/400 loss 0.7768 ce 0.2807 lov 0.3641 aux 0.3301 | 16.6 min
+EVAL ep 6 | val comp 0.6740 (old-400 split 0.6903) X 0.5718 FA 0.0556 miss 0.1568 | cell mIoU 0.7302 acc 0.9307 | train-view comp 0.6866 cell 0.7853
+     IoU when present per class: [0.891, 0.812, 0.81, 0.632, 0.682, 0.511, 0.715, 0.396, 0.445, 0.39, 0.386, 0.449, 0.387, 0.624, 0.121, 0.041]
+ep 7 it 100/400 loss 0.7395 ce 0.2622 lov 0.3511 aux 0.3156 | 17.5 min
+ep 7 it 200/400 loss 0.7425 ce 0.2644 lov 0.3506 aux 0.3188 | 18.2 min
+ep 7 it 300/400 loss 0.7317 ce 0.2569 lov 0.3496 aux 0.3132 | 18.8 min
+ep 7 it 400/400 loss 0.7258 ce 0.2549 lov 0.3468 aux 0.3104 | 19.5 min
+ep 8 it 100/400 loss 0.6924 ce 0.2404 lov 0.3340 aux 0.2948 | 20.2 min
+ep 8 it 200/400 loss 0.6897 ce 0.2376 lov 0.3340 aux 0.2952 | 20.8 min
+ep 8 it 300/400 loss 0.6904 ce 0.2378 lov 0.3347 aux 0.2948 | 21.5 min
+ep 8 it 400/400 loss 0.6839 ce 0.2338 lov 0.3331 aux 0.2926 | 22.2 min
+EVAL ep 8 | val comp 0.6956 (old-400 split 0.7093) X 0.6001 FA 0.0516 miss 0.1363 | cell mIoU 0.7621 acc 0.9331 | train-view comp 0.7138 cell 0.8351
+     IoU when present per class: [0.897, 0.822, 0.822, 0.655, 0.701, 0.536, 0.729, 0.444, 0.473, 0.42, 0.425, 0.482, 0.411, 0.648, 0.207, 0.164]
+ep 9 it 100/400 loss 0.6426 ce 0.2117 lov 0.3207 aux 0.2754 | 23.1 min
+ep 9 it 200/400 loss 0.6527 ce 0.2174 lov 0.3226 aux 0.2815 | 23.8 min
+ep 9 it 300/400 loss 0.6531 ce 0.2171 lov 0.3235 aux 0.2813 | 24.5 min
+ep 9 it 400/400 loss 0.6494 ce 0.2163 lov 0.3206 aux 0.2811 | 25.1 min
+ep 10 it 100/400 loss 0.6410 ce 0.2110 lov 0.3192 aux 0.2767 | 25.8 min
+ep 10 it 200/400 loss 0.6179 ce 0.2010 lov 0.3101 aux 0.2671 | 26.5 min
+ep 10 it 300/400 loss 0.6207 ce 0.2011 lov 0.3128 aux 0.2670 | 27.1 min
+ep 10 it 400/400 loss 0.6213 ce 0.2022 lov 0.3115 aux 0.2691 | 27.8 min
+EVAL ep 10 | val comp 0.7105 (old-400 split 0.7237) X 0.6193 FA 0.0479 miss 0.1273 | cell mIoU 0.7821 acc 0.9401 | train-view comp 0.7327 cell 0.8614
+     IoU when present per class: [0.906, 0.836, 0.829, 0.672, 0.716, 0.558, 0.74, 0.471, 0.495, 0.45, 0.452, 0.513, 0.438, 0.664, 0.239, 0.193]
+ep 11 it 100/400 loss 0.6307 ce 0.2089 lov 0.3120 aux 0.2746 | 28.7 min
+ep 11 it 200/400 loss 0.6228 ce 0.2055 lov 0.3078 aux 0.2738 | 29.4 min
+ep 11 it 300/400 loss 0.6099 ce 0.1995 lov 0.3035 aux 0.2675 | 30.0 min
+ep 11 it 400/400 loss 0.6072 ce 0.1977 lov 0.3029 aux 0.2665 | 30.7 min
+ep 12 it 100/400 loss 0.5942 ce 0.1914 lov 0.2979 aux 0.2624 | 31.4 min
+ep 12 it 200/400 loss 0.5875 ce 0.1877 lov 0.2962 aux 0.2590 | 32.1 min
+ep 12 it 300/400 loss 0.5821 ce 0.1853 lov 0.2944 aux 0.2560 | 32.7 min
+ep 12 it 400/400 loss 0.5827 ce 0.1854 lov 0.2946 aux 0.2566 | 33.4 min
+EVAL ep 12 | val comp 0.7231 (old-400 split 0.7347) X 0.6344 FA 0.0422 miss 0.1205 | cell mIoU 0.7939 acc 0.9439 | train-view comp 0.7454 cell 0.8751
+     IoU when present per class: [0.913, 0.843, 0.835, 0.685, 0.73, 0.576, 0.749, 0.493, 0.511, 0.475, 0.463, 0.533, 0.461, 0.68, 0.274, 0.221]
+ep 13 it 100/400 loss 0.5616 ce 0.1755 lov 0.2865 aux 0.2490 | 34.3 min
+ep 13 it 200/400 loss 0.5549 ce 0.1731 lov 0.2834 aux 0.2461 | 35.0 min
+ep 13 it 300/400 loss 0.5583 ce 0.1738 lov 0.2854 aux 0.2477 | 35.7 min
+ep 13 it 400/400 loss 0.5575 ce 0.1721 lov 0.2866 aux 0.2468 | 36.3 min
+ep 14 it 100/400 loss 0.5639 ce 0.1716 lov 0.2926 aux 0.2494 | 37.0 min
+ep 14 it 200/400 loss 0.5407 ce 0.1648 lov 0.2794 aux 0.2413 | 37.7 min
+ep 14 it 300/400 loss 0.5418 ce 0.1655 lov 0.2799 aux 0.2408 | 38.3 min
+ep 14 it 400/400 loss 0.5419 ce 0.1654 lov 0.2799 aux 0.2417 | 39.0 min
+EVAL ep 14 | val comp 0.7313 (old-400 split 0.7413) X 0.6461 FA 0.0430 miss 0.1154 | cell mIoU 0.8033 acc 0.9475 | train-view comp 0.7580 cell 0.8874
+     IoU when present per class: [0.919, 0.848, 0.843, 0.696, 0.74, 0.586, 0.756, 0.506, 0.525, 0.491, 0.473, 0.546, 0.485, 0.692, 0.293, 0.244]
+ep 15 it 100/400 loss 0.5271 ce 0.1602 lov 0.2719 aux 0.2375 | 39.9 min
+ep 15 it 200/400 loss 0.5274 ce 0.1589 lov 0.2732 aux 0.2382 | 40.6 min
+ep 15 it 300/400 loss 0.5297 ce 0.1602 lov 0.2738 aux 0.2393 | 41.3 min
+ep 15 it 400/400 loss 0.5274 ce 0.1586 lov 0.2738 aux 0.2375 | 41.9 min
+ep 16 it 100/400 loss 0.5219 ce 0.1581 lov 0.2682 aux 0.2391 | 42.6 min
+ep 16 it 200/400 loss 0.5214 ce 0.1563 lov 0.2710 aux 0.2352 | 43.3 min
+ep 16 it 300/400 loss 0.5174 ce 0.1540 lov 0.2701 aux 0.2330 | 43.9 min
+ep 16 it 400/400 loss 0.5143 ce 0.1530 lov 0.2679 aux 0.2334 | 44.6 min
+EVAL ep 16 | val comp 0.7382 (old-400 split 0.7479) X 0.6551 FA 0.0419 miss 0.1119 | cell mIoU 0.8090 acc 0.9495 | train-view comp 0.7687 cell 0.8977
+     IoU when present per class: [0.924, 0.853, 0.847, 0.704, 0.747, 0.593, 0.76, 0.518, 0.536, 0.506, 0.479, 0.558, 0.5, 0.705, 0.305, 0.263]
+ep 17 it 100/400 loss 0.5098 ce 0.1522 lov 0.2647 aux 0.2323 | 45.6 min
+ep 17 it 200/400 loss 0.5130 ce 0.1534 lov 0.2654 aux 0.2354 | 46.2 min
+ep 17 it 300/400 loss 0.5023 ce 0.1492 lov 0.2607 aux 0.2310 | 46.9 min
+ep 17 it 400/400 loss 0.5045 ce 0.1495 lov 0.2623 aux 0.2318 | 47.5 min
+ep 18 it 100/400 loss 0.4907 ce 0.1447 lov 0.2543 aux 0.2292 | 48.2 min
+ep 18 it 200/400 loss 0.4996 ce 0.1474 lov 0.2596 aux 0.2318 | 48.9 min
+ep 18 it 300/400 loss 0.4914 ce 0.1434 lov 0.2570 aux 0.2278 | 49.5 min
+ep 18 it 400/400 loss 0.4879 ce 0.1410 lov 0.2568 aux 0.2253 | 50.2 min
+EVAL ep 18 | val comp 0.7436 (old-400 split 0.7523) X 0.6627 FA 0.0422 miss 0.1056 | cell mIoU 0.8140 acc 0.9518 | train-view comp 0.7763 cell 0.9041
+     IoU when present per class: [0.926, 0.857, 0.849, 0.711, 0.752, 0.602, 0.764, 0.53, 0.546, 0.52, 0.488, 0.565, 0.513, 0.711, 0.313, 0.285]
+ep 19 it 100/400 loss 0.4794 ce 0.1392 lov 0.2500 aux 0.2255 | 51.2 min
+ep 19 it 200/400 loss 0.4760 ce 0.1378 lov 0.2484 aux 0.2244 | 51.8 min
+ep 19 it 300/400 loss 0.4852 ce 0.1422 lov 0.2522 aux 0.2271 | 52.5 min
+ep 19 it 400/400 loss 0.4833 ce 0.1409 lov 0.2522 aux 0.2255 | 53.1 min
+ep 20 it 100/400 loss 0.4672 ce 0.1320 lov 0.2479 aux 0.2181 | 53.8 min
+ep 20 it 200/400 loss 0.4706 ce 0.1357 lov 0.2470 aux 0.2197 | 54.5 min
+ep 20 it 300/400 loss 0.4721 ce 0.1363 lov 0.2474 aux 0.2212 | 55.1 min
+ep 20 it 400/400 loss 0.4759 ce 0.1383 lov 0.2480 aux 0.2242 | 55.8 min
+EVAL ep 20 | val comp 0.7479 (old-400 split 0.7555) X 0.6683 FA 0.0413 miss 0.1044 | cell mIoU 0.8174 acc 0.9525 | train-view comp 0.7828 cell 0.9090
+     IoU when present per class: [0.929, 0.859, 0.853, 0.717, 0.756, 0.607, 0.768, 0.537, 0.555, 0.529, 0.496, 0.57, 0.522, 0.718, 0.316, 0.295]
+ep 21 it 100/400 loss 0.4665 ce 0.1311 lov 0.2487 aux 0.2166 | 56.8 min
+ep 21 it 200/400 loss 0.4688 ce 0.1328 lov 0.2482 aux 0.2194 | 57.4 min
+ep 21 it 300/400 loss 0.4680 ce 0.1330 lov 0.2470 aux 0.2200 | 58.1 min
+ep 21 it 400/400 loss 0.4681 ce 0.1337 lov 0.2461 aux 0.2207 | 58.7 min
+ep 22 it 100/400 loss 0.4666 ce 0.1354 lov 0.2416 aux 0.2238 | 59.4 min
+ep 22 it 200/400 loss 0.4602 ce 0.1316 lov 0.2405 aux 0.2202 | 60.1 min
+ep 22 it 300/400 loss 0.4539 ce 0.1283 lov 0.2387 aux 0.2173 | 60.7 min
+ep 22 it 400/400 loss 0.4586 ce 0.1296 lov 0.2415 aux 0.2185 | 61.4 min
+EVAL ep 22 | val comp 0.7504 (old-400 split 0.7582) X 0.6727 FA 0.0439 miss 0.1014 | cell mIoU 0.8216 acc 0.9537 | train-view comp 0.7886 cell 0.9127
+     IoU when present per class: [0.931, 0.862, 0.855, 0.721, 0.76, 0.61, 0.771, 0.542, 0.561, 0.536, 0.496, 0.576, 0.531, 0.722, 0.322, 0.305]
+ep 23 it 100/400 loss 0.4556 ce 0.1275 lov 0.2411 aux 0.2175 | 62.4 min
+ep 23 it 200/400 loss 0.4474 ce 0.1263 lov 0.2350 aux 0.2152 | 63.0 min
+ep 23 it 300/400 loss 0.4499 ce 0.1266 lov 0.2372 aux 0.2154 | 63.7 min
+ep 23 it 400/400 loss 0.4527 ce 0.1273 lov 0.2389 aux 0.2160 | 64.3 min
+ep 24 it 100/400 loss 0.4405 ce 0.1222 lov 0.2326 aux 0.2142 | 65.0 min
+ep 24 it 200/400 loss 0.4411 ce 0.1224 lov 0.2333 aux 0.2137 | 65.7 min
+ep 24 it 300/400 loss 0.4430 ce 0.1231 lov 0.2345 aux 0.2136 | 66.4 min
+ep 24 it 400/400 loss 0.4467 ce 0.1250 lov 0.2357 aux 0.2151 | 67.0 min
+EVAL ep 24 | val comp 0.7532 (old-400 split 0.7610) X 0.6766 FA 0.0439 miss 0.0988 | cell mIoU 0.8251 acc 0.9546 | train-view comp 0.7929 cell 0.9160
+     IoU when present per class: [0.933, 0.864, 0.857, 0.724, 0.762, 0.613, 0.774, 0.546, 0.566, 0.543, 0.5, 0.58, 0.541, 0.725, 0.325, 0.315]
+ep 25 it 100/400 loss 0.4453 ce 0.1240 lov 0.2350 aux 0.2155 | 68.0 min
+ep 25 it 200/400 loss 0.4391 ce 0.1216 lov 0.2324 aux 0.2126 | 68.6 min
+ep 25 it 300/400 loss 0.4405 ce 0.1225 lov 0.2327 aux 0.2133 | 69.3 min
+ep 25 it 400/400 loss 0.4400 ce 0.1218 lov 0.2329 aux 0.2133 | 70.0 min
+ep 26 it 100/400 loss 0.4403 ce 0.1215 lov 0.2334 aux 0.2135 | 70.6 min
+ep 26 it 200/400 loss 0.4462 ce 0.1259 lov 0.2340 aux 0.2158 | 71.3 min
+ep 26 it 300/400 loss 0.4432 ce 0.1245 lov 0.2327 aux 0.2150 | 72.0 min
+ep 26 it 400/400 loss 0.4435 ce 0.1250 lov 0.2321 aux 0.2159 | 72.6 min
+EVAL ep 26 | val comp 0.7545 (old-400 split 0.7614) X 0.6792 FA 0.0462 miss 0.0975 | cell mIoU 0.8256 acc 0.9545 | train-view comp 0.7961 cell 0.9181
+     IoU when present per class: [0.934, 0.864, 0.859, 0.727, 0.765, 0.615, 0.775, 0.547, 0.572, 0.548, 0.504, 0.582, 0.547, 0.728, 0.33, 0.316]
+ep 27 it 100/400 loss 0.4239 ce 0.1147 lov 0.2264 aux 0.2071 | 73.6 min
+ep 27 it 200/400 loss 0.4258 ce 0.1169 lov 0.2251 aux 0.2095 | 74.2 min
+ep 27 it 300/400 loss 0.4313 ce 0.1186 lov 0.2287 aux 0.2101 | 74.9 min
+ep 27 it 400/400 loss 0.4332 ce 0.1193 lov 0.2294 aux 0.2114 | 75.6 min
+ep 28 it 100/400 loss 0.4351 ce 0.1211 lov 0.2284 aux 0.2138 | 76.2 min
+ep 28 it 200/400 loss 0.4390 ce 0.1203 lov 0.2335 aux 0.2129 | 76.9 min
+ep 28 it 300/400 loss 0.4341 ce 0.1199 lov 0.2292 aux 0.2126 | 77.6 min
+ep 28 it 400/400 loss 0.4321 ce 0.1189 lov 0.2286 aux 0.2116 | 78.2 min
+EVAL ep 28 | val comp 0.7556 (old-400 split 0.7624) X 0.6810 FA 0.0470 miss 0.0961 | cell mIoU 0.8256 acc 0.9547 | train-view comp 0.7984 cell 0.9197
+     IoU when present per class: [0.935, 0.865, 0.86, 0.729, 0.767, 0.617, 0.776, 0.55, 0.573, 0.551, 0.505, 0.584, 0.552, 0.73, 0.332, 0.317]
+ep 29 it 100/400 loss 0.4250 ce 0.1182 lov 0.2230 aux 0.2095 | 79.2 min
+ep 29 it 200/400 loss 0.4336 ce 0.1207 lov 0.2281 aux 0.2120 | 79.8 min
+ep 29 it 300/400 loss 0.4271 ce 0.1174 lov 0.2258 aux 0.2097 | 80.5 min
+ep 29 it 400/400 loss 0.4337 ce 0.1202 lov 0.2286 aux 0.2123 | 81.2 min
+ep 30 it 100/400 loss 0.4305 ce 0.1175 lov 0.2288 aux 0.2105 | 81.8 min
+ep 30 it 200/400 loss 0.4343 ce 0.1202 lov 0.2287 aux 0.2137 | 82.5 min
+ep 30 it 300/400 loss 0.4291 ce 0.1174 lov 0.2275 aux 0.2103 | 83.2 min
+ep 30 it 400/400 loss 0.4305 ce 0.1181 lov 0.2280 aux 0.2110 | 83.8 min
+EVAL ep 30 | val comp 0.7606 (old-400 split 0.7670) X 0.6859 FA 0.0416 miss 0.0948 | cell mIoU 0.8271 acc 0.9559 | train-view comp 0.7997 cell 0.9207
+     IoU when present per class: [0.936, 0.868, 0.864, 0.734, 0.771, 0.624, 0.78, 0.556, 0.581, 0.556, 0.512, 0.595, 0.558, 0.734, 0.332, 0.325]
+HAZE dust: clean 0.7644 -> synthetic 0.7454 (n=100)
+HAZE fog: clean 0.7623 -> synthetic 0.7124 (n=100)
+done in 84.6 min

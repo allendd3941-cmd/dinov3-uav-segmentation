@@ -1,0 +1,34 @@
+config {"name": "vitb_refine4_f4", "backbone": "vit_base_patch16_dinov3.lvd1689m", "fold": 4, "epochs": 6, "batch": 4, "lr": 0.001, "enc_lr": 0.0001, "layer_decay": 0.8, "wd": 0.05, "drop_path": 0.1, "vit_scale": 1.5, "vit_jitter": null, "cnn": "", "cnn_scale": 2.0, "ohem": 0.0, "lovasz": 1.0, "aux": 0.4, "haze_p": 0.3, "scale": null, "ema": 0.999, "warmup": 1.0, "eval_every": 1, "workers": 8, "seed": 0, "refine": 4, "refine_width": 64, "freeze_base": true, "init": "runs/vitb_e80_s15ft_f4/ckpt.pt", "grad_ckpt": false, "max_iters": 0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+init _IncompatibleKeys(missing_keys=['refine.0.0.weight', 'refine.0.1.weight', 'refine.0.1.bias', 'refine.0.1.running_mean', 'refine.0.1.running_var', 'refine.1.body.0.weight', 'refine.1.body.1.weight', 'refine.1.body.1.bias', 'refine.1.body.1.running_mean', 'refine.1.body.1.running_var', 'refine.1.body.3.weight', 'refine.1.body.4.weight', 'refine.1.body.4.bias', 'refine.1.body.4.running_mean', 'refine.1.body.4.running_var', 'refine.2.body.0.weight', 'refine.2.body.1.weight', 'refine.2.body.1.bias', 'refine.2.body.1.running_mean', 'refine.2.body.1.running_var', 'refine.2.body.3.weight', 'refine.2.body.4.weight', 'refine.2.body.4.bias', 'refine.2.body.4.running_mean', 'refine.2.body.4.running_var', 'refine.3.body.0.weight', 'refine.3.body.1.weight', 'refine.3.body.1.bias', 'refine.3.body.1.running_mean', 'refine.3.body.1.running_var', 'refine.3.body.3.weight', 'refine.3.body.4.weight', 'refine.3.body.4.bias', 'refine.3.body.4.running_mean', 'refine.3.body.4.running_var', 'refine.4.body.0.weight', 'refine.4.body.1.weight', 'refine.4.body.1.bias', 'refine.4.body.1.running_mean', 'refine.4.body.1.running_var', 'refine.4.body.3.weight', 'refine.4.body.4.weight', 'refine.4.body.4.bias', 'refine.4.body.4.running_mean', 'refine.4.body.4.running_var', 'refine.5.weight', 'refine.5.bias'], unexpected_keys=[])
+params 91.0M (ViT 85.6M)
+ep 1 it 100/800 loss 0.3286 ce 0.0818 lov 0.1714 aux 0.1883 | 0.5 min
+ep 1 it 200/800 loss 0.3199 ce 0.0794 lov 0.1662 aux 0.1858 | 1.0 min
+ep 1 it 300/800 loss 0.3136 ce 0.0773 lov 0.1629 aux 0.1837 | 1.5 min
+ep 1 it 400/800 loss 0.3133 ce 0.0774 lov 0.1623 aux 0.1840 | 1.9 min
+ep 1 it 500/800 loss 0.3122 ce 0.0772 lov 0.1613 aux 0.1842 | 2.4 min
+ep 1 it 600/800 loss 0.3123 ce 0.0773 lov 0.1611 aux 0.1847 | 2.8 min
+ep 1 it 700/800 loss 0.3111 ce 0.0769 lov 0.1607 aux 0.1840 | 3.3 min
+ep 1 it 800/800 loss 0.3121 ce 0.0773 lov 0.1609 aux 0.1846 | 3.8 min
+EVAL ep 1 | val comp 0.7931 (old-400 split 0.7983) X 0.7294 FA 0.0385 miss 0.0750 | cell mIoU 0.8586 acc 0.9640 | train-view comp 0.8501 cell 0.9478
+     IoU when present per class: [0.948, 0.888, 0.887, 0.771, 0.806, 0.671, 0.806, 0.603, 0.642, 0.628, 0.589, 0.634, 0.62, 0.77, 0.414, 0.429]
+ep 2 it 100/800 loss 0.3113 ce 0.0766 lov 0.1626 aux 0.1801 | 5.2 min
+ep 2 it 200/800 loss 0.3139 ce 0.0776 lov 0.1632 aux 0.1827 | 5.7 min
+ep 2 it 300/800 loss 0.3130 ce 0.0772 lov 0.1627 aux 0.1826 | 6.2 min
+ep 2 it 400/800 loss 0.3129 ce 0.0777 lov 0.1615 aux 0.1842 | 6.7 min
+ep 2 it 500/800 loss 0.3128 ce 0.0774 lov 0.1617 aux 0.1842 | 7.1 min
+ep 2 it 600/800 loss 0.3139 ce 0.0778 lov 0.1621 aux 0.1849 | 7.6 min
+ep 2 it 700/800 loss 0.3128 ce 0.0777 lov 0.1613 aux 0.1845 | 8.0 min
+ep 2 it 800/800 loss 0.3137 ce 0.0782 lov 0.1615 aux 0.1851 | 8.5 min
+EVAL ep 2 | val comp 0.7929 (old-400 split 0.7981) X 0.7294 FA 0.0390 miss 0.0752 | cell mIoU 0.8584 acc 0.9640 | train-view comp 0.8502 cell 0.9479
+     IoU when present per class: [0.948, 0.888, 0.887, 0.771, 0.806, 0.671, 0.806, 0.602, 0.642, 0.627, 0.589, 0.634, 0.62, 0.77, 0.414, 0.429]
+ep 3 it 100/800 loss 0.3297 ce 0.0826 lov 0.1704 aux 0.1918 | 9.8 min
+ep 3 it 200/800 loss 0.3164 ce 0.0795 lov 0.1616 aux 0.1881 | 10.3 min
+ep 3 it 300/800 loss 0.3187 ce 0.0797 lov 0.1642 aux 0.1869 | 10.8 min
+ep 3 it 400/800 loss 0.3171 ce 0.0792 lov 0.1633 aux 0.1864 | 11.2 min
+ep 3 it 500/800 loss 0.3147 ce 0.0785 lov 0.1621 aux 0.1853 | 11.6 min
+ep 3 it 600/800 loss 0.3152 ce 0.0786 lov 0.1622 aux 0.1859 | 12.1 min
+ep 3 it 700/800 loss 0.3148 ce 0.0786 lov 0.1619 aux 0.1857 | 12.6 min
+ep 3 it 800/800 loss 0.3134 ce 0.0781 lov 0.1612 aux 0.1852 | 13.0 min
+EVAL ep 3 | val comp 0.7930 (old-400 split 0.7981) X 0.7294 FA 0.0388 miss 0.0749 | cell mIoU 0.8582 acc 0.9639 | train-view comp 0.8504 cell 0.9478
+     IoU when present per class: [0.948, 0.888, 0.887, 0.771, 0.806, 0.671, 0.806, 0.603, 0.642, 0.627, 0.589, 0.635, 0.62, 0.77, 0.413, 0.429]

@@ -1,0 +1,14 @@
+{'prob': 'runs/pair_prob', 'pair': [1001, 1000], 'blocks': 12, 'width': 64, 'iters': 8000, 'batch': 8, 'crop': 224, 'lr': 0.002, 'eval_every': 1000, 'split': 0, 'n_train_eval': 60, 'speckle_weight': 1.0}
+frame 1001 -> frame 1000; copying the mask of A to B: speckle 0.2073 edge 0.0777 interior 0.0009 score 0.8044
+specialist: training on 1 images, held out 1
+parameters 0.90 M
+big model alone | specialist-train images: speckle 0.0893 edge 0.0206 interior 0.0005 score 0.8699 | held-out images: speckle 0.0879 edge 0.0204 interior 0.0005 score 0.8572
+it     0 loss nan | specialist-train images: speckle 0.0893 edge 0.0206 interior 0.0005 score 0.8699 | held-out images: speckle 0.0879 edge 0.0204 interior 0.0005 score 0.8572 | 0.0 min
+it  1000 loss 0.0014 | specialist-train images: speckle 0.0062 edge 0.0015 interior 0.0000 score 0.9886 | held-out images: speckle 0.0595 edge 0.0143 interior 0.0002 score 0.8951 | 1.3 min
+it  2000 loss 0.0005 | specialist-train images: speckle 0.0019 edge 0.0006 interior 0.0000 score 0.9964 | held-out images: speckle 0.0574 edge 0.0139 interior 0.0002 score 0.8991 | 2.6 min
+it  3000 loss 0.0434 | specialist-train images: speckle 0.0811 edge 0.0183 interior 0.0004 score 0.8684 | held-out images: speckle 0.0838 edge 0.0188 interior 0.0003 score 0.8541 | 3.8 min
+it  4000 loss 0.0289 | specialist-train images: speckle 0.0569 edge 0.0143 interior 0.0002 score 0.9058 | held-out images: speckle 0.0726 edge 0.0171 interior 0.0001 score 0.8619 | 5.1 min
+it  5000 loss 0.0179 | specialist-train images: speckle 0.0385 edge 0.0099 interior 0.0001 score 0.9361 | held-out images: speckle 0.0662 edge 0.0165 interior 0.0001 score 0.8853 | 6.3 min
+it  6000 loss 0.0114 | specialist-train images: speckle 0.0252 edge 0.0066 interior 0.0001 score 0.9507 | held-out images: speckle 0.0638 edge 0.0156 interior 0.0002 score 0.8864 | 7.4 min
+it  7000 loss 0.0085 | specialist-train images: speckle 0.0218 edge 0.0056 interior 0.0001 score 0.9593 | held-out images: speckle 0.0641 edge 0.0159 interior 0.0002 score 0.8887 | 8.3 min
+it  8000 loss 0.0080 | specialist-train images: speckle 0.0188 edge 0.0049 interior 0.0001 score 0.9621 | held-out images: speckle 0.0640 edge 0.0157 interior 0.0002 score 0.8889 | 9.2 min

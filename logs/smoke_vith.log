@@ -1,0 +1,14 @@
+config {"name": "smoke_vith", "backbone": "vit_huge_plus_patch16_dinov3.lvd1689m", "fold": 4, "epochs": 1, "batch": 8, "lr": 0.001, "enc_lr": 5e-05, "layer_decay": 0.92, "wd": 0.05, "drop_path": 0.3, "vit_scale": 1.0, "vit_jitter": null, "cnn": "", "cnn_scale": 2.0, "ohem": 0.0, "lovasz": 1.0, "aux": 0.4, "haze_p": 0.3, "scale": null, "ema": 0.999, "warmup": 1.0, "eval_every": 2, "workers": 12, "seed": 0, "refine": 0, "refine_width": 64, "freeze_base": false, "pseudo_test": "", "pseudo_val": "", "subset": 0, "no_aug": false, "init": "", "grad_ckpt": true, "max_iters": 120}
+training images: 3200
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params 846.1M (ViT 840.5M)
+Traceback (most recent call last):
+  File "/workspace/code/train.py", line 251, in <module>
+    main()
+  File "/workspace/code/train.py", line 192, in main
+    lov = lovasz_softmax_batched(logits, y) if args.lovasz > 0 else logits.new_zeros(())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/code/losses.py", line 51, in lovasz_softmax_batched
+    err_sorted, perm = torch.sort((fg - probs).abs(), dim=-1, descending=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 470.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 228.50 MiB is free. Including non-PyTorch memory, this process has 31.11 GiB memory in use. Of the allocated memory 27.87 GiB is allocated by PyTorch, and 2.50 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

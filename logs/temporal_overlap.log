@@ -1,0 +1,22 @@
+/workspace/code/analysis/temporal_overlap.py:70: RuntimeWarning: Mean of empty slice
+  out["photo_f"] = float(np.abs(ga.astype(np.float32) - bw2)[valid2].mean())          # homography + flow
+/opt/venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+--- train, lag 1: 120 pairs; registered (>= 30 inliers, overlap > 0.2): 42 (35%); median inliers 21, median overlap 0.58, median displacement 156 px
+    photometric error (grey levels): homography 37.7, + flow 23.3; same frame shifted 1 px 7.9
+    speckle regions of the two frames after registration: IoU 0.437
+    region       neighbour label = this label  (homography only)  7x7 majority  label 4 px away
+    speckle                             0.568              0.485         0.701            0.549
+    edge band                           0.772              0.659         0.963            0.831
+    interior                            0.905              0.840         1.000            0.995
+--- train, lag 2: 120 pairs; registered (>= 30 inliers, overlap > 0.2): 11 (9%); median inliers 6, median overlap 0.00, median displacement 230 px
+    photometric error (grey levels): homography 36.0, + flow 26.0; same frame shifted 1 px 7.3
+    speckle regions of the two frames after registration: IoU 0.375
+    region       neighbour label = this label  (homography only)  7x7 majority  label 4 px away
+    speckle                             0.543              0.516         0.697            0.551
+    edge band                           0.729              0.694         0.964            0.823
+    interior                            0.865              0.861         1.000            0.994
+--- train, lag 5: 120 pairs; registered (>= 30 inliers, overlap > 0.2): 0 (0%); median inliers 5, median overlap 0.00, median displacement 286 px
+--- test, lag 1: 120 pairs; registered (>= 30 inliers, overlap > 0.2): 37 (31%); median inliers 16, median overlap 0.48, median displacement 102 px
+    photometric error (grey levels): homography 30.6, + flow 20.0; same frame shifted 1 px 7.0
+finished

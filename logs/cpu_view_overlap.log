@@ -1,0 +1,6 @@
+best agreement with any other training mask      : quantiles [0.475, 0.603, 0.68, 0.771, 0.91]
+  ... excluding the 20 neighbouring frames         : quantiles [0.466, 0.587, 0.657, 0.748, 0.901]
+best agreement with a mask from another weather  : quantiles [0.457, 0.581, 0.651, 0.745, 0.898]
+share with a >=0.98 match: any 0.006 | non-neighbour 0.006 | other weather 0.005
+share with a >=0.90 match: any 0.057 | non-neighbour 0.051 | other weather 0.049
+index offset (mod 1000) of the best other-weather match, most common: [0, 2, 998, 999, 531] share at offset 0: 0.005

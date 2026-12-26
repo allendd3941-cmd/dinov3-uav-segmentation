@@ -1,0 +1,14 @@
+train (every 20th)             n=160  mean max-prob 0.9716   share of pixels with max-prob < 0.7: 0.0333
+validation fold                n=400  mean max-prob 0.9671   share of pixels with max-prob < 0.7: 0.0396
+validation weather block 0     n=100  mean max-prob 0.9745   share of pixels with max-prob < 0.7: 0.0294
+validation weather block 1     n=100  mean max-prob 0.9633   share of pixels with max-prob < 0.7: 0.0450
+validation weather block 2     n=100  mean max-prob 0.9587   share of pixels with max-prob < 0.7: 0.0513
+validation weather block 3     n=100  mean max-prob 0.9718   share of pixels with max-prob < 0.7: 0.0327
+validation + synthetic dust    n=200  mean max-prob 0.9610   share of pixels with max-prob < 0.7: 0.0464
+validation + synthetic fog     n=200  mean max-prob 0.9531   share of pixels with max-prob < 0.7: 0.0579
+test 4000-4199                 n=100  mean max-prob 0.9733   share of pixels with max-prob < 0.7: 0.0315
+test 4200-4399                 n=100  mean max-prob 0.9556   share of pixels with max-prob < 0.7: 0.0556
+test 4400-4599                 n=100  mean max-prob 0.9646   share of pixels with max-prob < 0.7: 0.0427
+test 4600-4799                 n=100  mean max-prob 0.9600   share of pixels with max-prob < 0.7: 0.0498
+test 4800-4899 (dust)          n=100  mean max-prob 0.9640   share of pixels with max-prob < 0.7: 0.0429
+test 4900-4999 (fog)           n=100  mean max-prob 0.9516   share of pixels with max-prob < 0.7: 0.0617

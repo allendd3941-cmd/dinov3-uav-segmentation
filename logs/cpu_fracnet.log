@@ -1,0 +1,36 @@
+fracnet params 1.09M
+it   200 loss 0.8801 0.47 s/it
+it   400 loss 0.5003 0.47 s/it
+it   600 loss 0.3780 0.47 s/it
+it   800 loss 0.3133 0.47 s/it
+it  1000 loss 0.2725 0.47 s/it
+it  1200 loss 0.2581 0.47 s/it
+it  1400 loss 0.2591 0.47 s/it
+EVAL {"iter": 1500, "minutes": 12.451371006170909, "val_kl": 0.10622045292984694, "comp_refined": 0.7426081552814963, "comp_bilinear": 0.7510048513830613, "iou_when_present": 0.6500229216460754, "false_alarm_rate": 0.1658717989022301, "miss_rate": 0.08495937382287097}
+it  1600 loss 0.2400 0.50 s/it
+it  1800 loss 0.2463 0.49 s/it
+it  2000 loss 0.3270 0.49 s/it
+it  2200 loss 0.3733 0.49 s/it
+it  2400 loss 0.2740 0.48 s/it
+it  2600 loss 0.2563 0.48 s/it
+it  2800 loss 0.2508 0.48 s/it
+it  3000 loss 0.2458 0.48 s/it
+EVAL {"iter": 3000, "minutes": 24.71691661278407, "val_kl": 0.09619505843147635, "comp_refined": 0.7570171820624589, "comp_bilinear": 0.7543274048985078, "iou_when_present": 0.657888080481843, "false_alarm_rate": 0.15150320493663813, "miss_rate": 0.07183219499034567}
+it  3200 loss 0.2472 0.49 s/it
+it  3400 loss 0.2383 0.49 s/it
+it  3600 loss 0.2394 0.49 s/it
+it  3800 loss 0.2270 0.49 s/it
+it  4000 loss 0.2339 0.49 s/it
+it  4200 loss 0.2309 0.49 s/it
+it  4400 loss 0.2276 0.49 s/it
+EVAL {"iter": 4500, "minutes": 37.15147377649943, "val_kl": 0.08509235347155482, "comp_refined": 0.7788033563391507, "comp_bilinear": 0.7619065659154587, "iou_when_present": 0.6686207306698448, "false_alarm_rate": 0.09989868191074132, "miss_rate": 0.08011269315822295}
+it  4600 loss 0.2282 0.49 s/it
+it  4800 loss 0.2304 0.49 s/it
+it  5000 loss 0.2242 0.49 s/it
+it  5200 loss 0.2198 0.49 s/it
+it  5400 loss 0.2264 0.49 s/it
+it  5600 loss 0.2292 0.49 s/it
+it  5800 loss 0.2164 0.49 s/it
+it  6000 loss 0.2272 0.48 s/it
+EVAL {"iter": 6000, "minutes": 48.9737168431282, "val_kl": 0.07931130231590941, "comp_refined": 0.786254975606804, "comp_bilinear": 0.7627137849173277, "iou_when_present": 0.6715793085738359, "false_alarm_rate": 0.08578049646501736, "miss_rate": 0.08056981308638377}
+FINAL fracnet -> refiner, full val: comp 0.7868 | bilinear only 0.7648 | kl 0.0771
