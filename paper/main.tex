@@ -1,0 +1,808 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\hypersetup{pdftitle={Global Semantics, Pixel-Exact Output: A Dual-Branch DINOv3 Network for Per-Image mIoU on Synthetic UAV Imagery},pdfauthor={Yu-Cheng Wang}}
+\graphicspath{{../fig/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\X}{X}
+\newcommand{\FA}{\mathit{FA}}
+
+\title{\textbf{Global Semantics, Pixel-Exact Output:\\ A Dual-Branch DINOv3 Network for Per-Image mIoU\\ on Synthetic UAV Imagery}}
+\author{Yu-Cheng Wang\\[2pt] \small National Cheng Kung University, Tainan, Taiwan}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study 16-class semantic segmentation of synthetic UAV imagery under a metric that averages the
+intersection-over-union over every \emph{image--class} pair and in which two weather conditions, dust
+and fog, occur only at test time. Before training any large model we analyse the metric with
+ground-truth oracles and CPU-scale probes. The analysis shows that predictions must be exact at the
+native resolution (labels shifted by one pixel score only 0.814) and that the dominant loss is
+semantic generalisation to unseen viewpoints rather than detail. These two findings motivate a
+dual-branch network: a self-supervised DINOv3 ViT-L/16 that sees the whole image, fused by a
+U-Net-style decoder with a convolutional pyramid operating at the native resolution. The model is
+trained with cross-entropy and a per-image Lov\'asz-softmax loss that mirrors the metric, with
+depth-aware synthetic haze, and with a progressive enlargement of the transformer input; at test time
+the arg-max is replaced by a decoding rule that maximises the expected per-image IoU. On a fixed
+validation fold of 800 images the final single model reaches 0.839. In an in-class Kaggle competition
+an ensemble of three such models obtains 0.8121 on the public leaderboard, the best of 72 teams, and
+0.8009 on the private split; a variant trained without pseudo-labels on the test images obtains 0.8081 and 0.7959. We
+report the
+controlled comparisons behind every design choice, including the negative results, and an error
+analysis showing that two thirds of the remaining error lies in pixel-level ``speckle'' regions that
+are deterministic and representable, yet underfitted by current training.
+\end{abstract}
+
+\section{Introduction}
+
+Semantic segmentation benchmarks are usually scored by a dataset-level mean IoU, for which a model
+that is right at the scale of objects is rewarded even if its boundaries are a few pixels off. The
+task studied here is scored differently. For each image and each of the 16 classes an IoU is computed
+separately; a class that is absent from both the prediction and the ground truth scores 1; the final
+score is the mean over all image--class pairs. Under this metric a class occupying thirty pixels of
+one image weighs as much as a class covering half of it, and a single stray pixel of an absent class
+turns a 1 into a 0. In addition, the test set contains two weather conditions, dust and fog, that
+never appear in the training set.
+
+We approached the problem by measuring it before choosing a model. Three questions were answered
+with inexpensive experiments: how sensitive the metric is to different kinds of error, what an ideal
+detail-recovery module could achieve given perfect semantics, and how well a realistically trained
+semantic model generalises from the training views to held-out views. The answers were not the ones
+we expected. The labels are exact to the single pixel, so that any model predicting at a quarter of
+the resolution is capped at 0.823 regardless of its semantic accuracy; yet the larger loss comes from
+semantics, because several classes denote \emph{specific objects} (a particular roof, a particular
+tree) that can only be recognised from the surrounding scene.
+
+The contributions of this report are the following.
+\begin{itemize}
+\item A decomposition of the per-image metric into presence rate, false-alarm rate and
+IoU-when-present, together with oracle experiments that turn the metric into concrete design
+constraints (Section~\ref{sec:metric}).
+\item A dual-branch architecture that separates global semantics from native-resolution detail, with a
+transformer input scale that is decoupled from the output resolution (Section~\ref{sec:method}).
+\item A set of controlled comparisons on a leak-checked validation fold, including the observation
+that the number of parameter updates, not the number of epochs, limited training
+(Section~\ref{sec:results}).
+\item An error analysis that localises two thirds of the remaining error and shows, by direct tests,
+that it is underfitting rather than irreducible label noise (Section~\ref{sec:analysis}).
+\end{itemize}
+All experiments, including those that did not help, are recorded in the accompanying repository, with
+the commands and logs of the training runs.\footnote{\url{https://github.com/allendd3941-cmd/dinov3-uav-segmentation}}
+
+\section{Related Work}
+
+\paragraph{Segmentation architectures.} Fully convolutional networks~\citep{long2015fcn} and
+encoder--decoder designs with skip connections such as U-Net~\citep{ronneberger2015unet} and
+DeepLabv3+~\citep{chen2018deeplabv3plus} recover resolution by combining deep, coarse features with
+shallow, fine ones. Transformer-based models~\citep{xie2021segformer,cheng2022mask2former} obtain
+global context through attention. Plain Vision Transformers~\citep{dosovitskiy2021vit} produce features
+at a single stride of 16, which is too coarse for labels that are exact to the pixel; our model keeps a
+plain ViT for semantics and adds a separate convolutional pathway at stride~1.
+
+\paragraph{Self-supervised backbones.} DINOv2~\citep{oquab2024dinov2} and
+DINOv3~\citep{simeoni2025dinov3} provide dense features that transfer well to segmentation. We
+fine-tune a DINOv3 ViT, obtained through the \code{timm} library~\citep{wightman2019timm}, with layer-wise learning-rate decay~\citep{bao2022beit} and stochastic
+depth~\citep{huang2016stochastic}.
+
+\paragraph{Losses and decoding for IoU.} The Lov\'asz-softmax loss~\citep{berman2018lovasz} is a convex
+surrogate of the IoU. \citet{nowozin2014optimal} showed that the arg-max of the posterior is not the
+optimal decision under an IoU criterion. Online hard example mining~\citep{shrivastava2016ohem} is a
+common alternative for emphasising difficult pixels; it did not help here.
+
+\paragraph{Adverse weather.} Synthetic fog rendered from depth with the atmospheric scattering
+model~\citep{he2009darkchannel} has been used to adapt segmentation models to real
+fog~\citep{sakaridis2018foggy}. We follow the same model, with depth obtained from a monocular
+estimator~\citep{yang2024depthanythingv2}.
+
+\paragraph{Resolution, schedule and self-training.} Fine-tuning at a higher resolution than the one
+used for most of training~\citep{touvron2019fixres} and progressively growing the input
+size~\citep{tan2021efficientnetv2} are established ways of trading compute for accuracy. The interplay
+between batch size, number of updates and generalisation was analysed by
+\citet{hoffer2017trainlonger}. Pseudo-labelling~\citep{lee2013pseudolabel} is the simplest form of
+self-training on unlabeled data.
+
+\section{Task, Data and Metric}
+\label{sec:metric}
+
+\subsection{Data}
+
+The dataset consists of images rendered with Unreal Engine from a UAV flying over one scene. The
+training set has 4000 images of $800\times600$ pixels with a 16-class mask each, in four weather
+conditions of 1000 consecutive frames (normal, rain, snow, fallen leaves). The test set has 1000
+unlabeled images: 200 of each of the four seen conditions, followed by 100 images in dust and 100 in
+fog. The weather segmentation of the test set was obtained from global image statistics and visual
+inspection, without labels.
+
+Classes are strongly imbalanced (Figure~\ref{fig:eda}): class~0 covers 33.0\% of all pixels and class~15
+covers 0.45\%; class~14 is present in 36\% of the images. On average 11.8 classes are present in an
+image. No class names are provided.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{eda_class_stats.png}
+\caption{Pixel share and image-level presence of each class in the training set.}
+\label{fig:eda}
+\end{figure}
+
+\subsection{The metric and its decomposition}
+
+Let $\mathrm{IoU}_{i,c}$ be the IoU of class $c$ in image $i$, defined as 1 when the class is absent
+from both prediction and ground truth. The score is the mean of $\mathrm{IoU}_{i,c}$ over all images
+and classes. Writing $p$ for the fraction of image--class cells in which the class is present in the
+ground truth, $\X$ for the mean IoU over those cells and $\FA$ for the fraction of the remaining cells
+in which the class is nevertheless predicted,
+\begin{equation}
+\text{score} = (1-p)\,(1-\FA) + p\,\X . \label{eq:decomp}
+\end{equation}
+On the training set $p = 0.736$. Equation~\eqref{eq:decomp} was checked against the direct computation
+on the probe models and is used throughout to separate false alarms from localisation quality.
+
+\subsection{Oracle experiments}
+
+To measure how sensitive the metric is to error, we processed the ground truth itself and scored the
+result as a prediction (Table~\ref{tab:oracle}). A shift of a single pixel reduces the score to 0.814,
+and a prediction made at 1/4 resolution and upsampled bilinearly cannot exceed 0.823. The reason is
+that 16.4\% of all pixels have a pixel of another class within a distance of one pixel: foliage,
+fences and other fine structures are labelled pixel by pixel. Images therefore cannot be downscaled for
+training, and the network must produce its output at the native resolution.
+
+\begin{table}[t]
+\centering
+\caption{Score of processed ground truth used as a prediction (400 images). ``Dataset mIoU'' is the
+conventional metric computed from a confusion matrix accumulated over the dataset.}
+\label{tab:oracle}
+\begin{tabular}{lcc}
+\toprule
+Processing applied to the ground truth & Competition score & Dataset mIoU \\
+\midrule
+Shift by 1 pixel & 0.814 & 0.879 \\
+$3\times3$ majority filter & 0.878 & 0.937 \\
+$5\times5$ majority filter & 0.838 & 0.911 \\
+1/2 resolution, bilinear upsampling & 0.877 & 0.936 \\
+1/4 resolution, bilinear upsampling & 0.823 & 0.900 \\
+1/8 resolution, bilinear upsampling & 0.767 & 0.862 \\
+1/4 resolution, nearest neighbour & 0.744 & 0.821 \\
+1/8 resolution, nearest neighbour & 0.663 & 0.742 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CPU-scale probes}
+\label{sec:probes}
+
+Sixteen probes (small models and evaluations of them) were run on a CPU to separate the contribution
+of detail from that of semantics (Table~\ref{tab:probes}).
+
+\paragraph{Detail given perfect semantics.} A 0.48M-parameter network that receives the image together
+with the ground-truth class fractions of every $4\times4$ cell scores 0.899; given only the majority
+class of every $8\times8$ cell it scores 0.767 with cross-entropy after 2000 iterations and 0.799 with a
+minimum-area rule (a class whose predicted area in an image is below a per-class threshold, tuned by
+cross-validation, is removed from that image). Trained six times as long, the cross-entropy model
+scores 0.743 (0.816 with the rule) because its false alarms grow, whereas the same schedule with a
+per-image Lov\'asz term scores 0.824 without post-processing, at a false-alarm rate of 0.05\% (in part
+because the oracle input reveals which classes are present).
+``Correct semantics, ordinary detail'' is thus worth about 0.80--0.82.
+
+\paragraph{Realistic semantics.} A ResNet34~\citep{he2016resnet} fine-tuned to predict the class of
+every $8\times8$ cell reaches a region mIoU of 0.820 on training views but only 0.585 on validation
+views; classes 14 and 15 fall to 0.206 and 0.058. Inspection shows that these classes are specific
+objects: class~15 is the roof of a few particular houses, while another roof of the same material on
+the same building belongs to class~0. Over the second half of the 30 epochs the validation figure
+rises by only 0.013 (0.570 at epoch 14, 0.583 at epoch 30) while the training loss falls from 0.42 to
+0.32, so the problem is mainly generalisation and not insufficient training.
+Random-zoom augmentation leaves the validation figure unchanged (0.585); retrieval of nearest training
+patches with frozen features fails (a patch-level mIoU of 0.425); a fine-tuned DINOv2 ViT-S raises it to 0.663.
+
+\paragraph{End to end.} Chaining the semantic probe and the detail probe gives 0.619 with ResNet34 and
+0.662 with DINOv2. The three measured points lie close to the line
+$\X \approx 0.74 - 0.65\,(1 - \text{region mIoU})$: the semantic stage must reach a validation region
+mIoU of about 0.89 for the semantic loss to fall below 0.07.
+
+\begin{table}[t]
+\centering
+\caption{Selected CPU probes. ``Region mIoU'' is measured on $8\times8$ cells; the score is the
+competition metric on the validation split of the planning stage. $^{\dagger}$Measured on the ViT
+patch grid of 100 validation images.}
+\label{tab:probes}
+\begin{tabular}{p{8.1cm}cc}
+\toprule
+Probe & Region mIoU (train / val) & Score \\
+\midrule
+Detail net given ground-truth $4\times4$ class fractions & -- & 0.899 \\
+Detail net given ground-truth $8\times8$ majority class & -- & 0.767 \\
+\quad + minimum-area rule (2-fold CV) & -- & 0.799 \\
+\quad trained $6\times$ longer, cross-entropy (with the rule) & -- & 0.743 (0.816) \\
+\quad trained $6\times$ longer, with per-image Lov\'asz loss & -- & 0.824 \\
+\midrule
+ResNet34 semantic stage & 0.820 / 0.585 & -- \\
+\quad + random zoom (0.7--1.4) & 0.773 / 0.585 & -- \\
+DINOv2 ViT-S semantic stage + random zoom & 0.816 / 0.663 & -- \\
+Frozen DINOv2 + nearest-neighbour label transfer & -- / 0.425$^{\dagger}$ & -- \\
+\midrule
+End to end: ResNet34 semantics $\rightarrow$ detail net & -- & 0.619 \\
+End to end: DINOv2 ViT-S semantics $\rightarrow$ detail net & -- & 0.662 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Feasibility estimate.} The measured relations were combined with explicit ranges for every
+unmeasured quantity in a Monte Carlo simulation (400{,}000 draws). The bottom-up estimate of the
+probability of exceeding 0.80 on the leaderboard was 23\% (6\% under pessimistic and 56\% under
+optimistic assumptions), and an independent estimate anchored on the leaderboard gave 32\%. More useful
+than the probability was a checkable condition derived from the same simulation: a validation score of
+at least 0.84 implied success with a probability above 0.9. That number became the working target.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Architecture}
+
+The two observations of Section~\ref{sec:metric} lead to a network with two branches
+(Figure~\ref{fig:arch}, Table~\ref{tab:arch}). The \emph{semantic branch} is a DINOv3
+ViT-L/16~\citep{simeoni2025dinov3} that receives the whole image, since recognising specific objects
+requires the context of the full scene. Patch features of layers 6, 12, 18 and 24 are concatenated and
+reduced to 256 channels. The \emph{detail branch} is a convolutional pyramid trained from scratch with
+four levels at strides 1, 2, 4 and 8. A U-Net-style decoder upsamples the transformer features to
+stride~8 and fuses them level by level with the detail features down to stride~1. An auxiliary head on
+the stride-8 decoder features predicts the class fractions of every $8\times8$ cell during training.
+
+The image fed to the transformer can be rescaled independently by a factor $s$ (\code{vit\_scale}),
+which changes the effective patch size from 16 to $16/s$ pixels without changing the output resolution.
+The model has 308M parameters, of which 303M belong to the ViT.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, node distance=6mm and 9mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box, fill=gray!10] (img) {Image\\$800\times600$};
+\node[box, fill=blue!10, right=of img, yshift=9mm] (vit) {DINOv3 ViT-L/16\\input scaled by $s\in\{1,\,1.5,\,2\}$\\layers 6 / 12 / 18 / 24};
+\node[box, fill=green!12, right=of img, yshift=-9mm] (cnn) {Convolutional pyramid\\strides 1 / 2 / 4 / 8\\widths 32 / 64 / 128 / 192};
+\node[box, fill=orange!15, right=12mm of $(vit.east)!0.5!(cnn.east)$] (dec) {U-Net-style decoder\\256 / 160 / 96 / 64};
+\node[box, fill=gray!10, right=of dec] (out) {16-class logits\\$800\times600$};
+\node[box, fill=gray!10, below=of dec, yshift=-5mm] (aux) {Auxiliary head\\class fractions per $8\times8$ cell};
+\draw[arr] (img.east) -- ++(3mm,0) |- (vit.west);
+\draw[arr] (img.east) -- ++(3mm,0) |- (cnn.west);
+\draw[arr] (vit.east) -- ++(4mm,0) |- (dec.west);
+\draw[arr] (cnn.east) -- ++(4mm,0) |- (dec.west);
+\draw[arr] (dec) -- (out);
+\draw[arr, dashed] (dec) -- (aux);
+\end{tikzpicture}
+\caption{The dual-branch network. The transformer provides scene-level semantics at stride 16; the
+convolutional pyramid provides native-resolution detail. The auxiliary head is used only in training.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Components of the network.}
+\label{tab:arch}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Part & Description \\
+\midrule
+Semantic branch & DINOv3 ViT-L/16 (24 layers, width 1024, GELU), self-supervised LVD-1689M weights;
+patch features of layers 6, 12, 18, 24 concatenated, then $1\times1$ conv + BN + ReLU and one
+$3\times3$ conv to 256 channels \\
+Detail branch & four levels at strides 1 / 2 / 4 / 8 with widths 32 / 64 / 128 / 192; two $3\times3$
+conv + BN + ReLU per level; trained from scratch \\
+Decoder & ViT features upsampled to stride 8 and concatenated with the detail features, then
+upsampled stage by stage with skip connections at strides 4, 2 and 1 (widths 256 / 160 / 96 / 64);
+final $1\times1$ conv to 16 classes \\
+Auxiliary head & on the stride-8 decoder features: class fractions of each $8\times8$ cell (training
+only) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Loss}
+
+The training loss is
+\begin{equation}
+\mathcal{L} = \mathcal{L}_{\mathrm{CE}} + \mathcal{L}_{\mathrm{Lov\acute{a}sz}} + 0.4\,\mathcal{L}_{\mathrm{aux}} .
+\end{equation}
+The Lov\'asz-softmax term~\citep{berman2018lovasz} is computed per image and averaged over all 16
+classes, including classes that are absent from the image. This matches the averaging of the metric,
+and any probability mass assigned to an absent class is penalised, which is exactly the false-alarm
+term of Equation~\eqref{eq:decomp}. In the probes of Section~\ref{sec:probes} a model trained with
+cross-entropy alone needed post-processing to suppress false alarms; with the Lov\'asz term it did not.
+$\mathcal{L}_{\mathrm{aux}}$ is a soft cross-entropy on the $8\times8$ class fractions and gives the
+stride-8 features direct semantic supervision.
+
+\subsection{Data pipeline and synthetic haze}
+
+Images are used at their native resolution, normalised with the ImageNet statistics and padded at the
+bottom by replication to a multiple of 16 ($600 \rightarrow 608$). Augmentation consists of horizontal
+flips, which keep the mask exact, and random changes of brightness, gamma and per-channel gain.
+
+Dust and fog are synthesised with the atmospheric scattering model~\citep{he2009darkchannel}
+\begin{equation}
+I(x) = J(x)\,t(x) + A\,\bigl(1 - t(x)\bigr), \qquad t(x) = e^{-\beta z(x)},
+\end{equation}
+where $J$ is the clean image and $z$ is the relative depth estimated by
+Depth-Anything-V2-Small~\citep{yang2024depthanythingv2}, so that distant regions are hazier than near
+ones (Figure~\ref{fig:haze}). The airlight $A$ is the median colour of distant pixels in the dust and
+fog test images, and the range of $\beta$ is fitted to their image statistics; only the test images
+themselves are used, never labels. Each training image receives dust or fog with probability 0.3.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{aug_haze.png}
+\caption{Left: a training image with synthetic dust and fog. Right: real dust and fog images from the
+test set.}
+\label{fig:haze}
+\end{figure}
+
+\subsection{Optimisation and progressive input enlargement}
+
+We use AdamW~\citep{loshchilov2019adamw} ($\beta = 0.9/0.999$, weight decay 0.05, none on biases and
+normalisation parameters), a learning rate of $10^{-3}$ for the decoder and the detail branch and
+$6\times10^{-5}$ for the last ViT block with a layer-wise decay of 0.9, one epoch of linear warm-up
+followed by cosine decay to 1\%, bfloat16 mixed precision, gradient clipping at 1.0, drop-path 0.2 and
+an exponential moving average of the weights (0.999) that is used for evaluation and inference.
+
+Training the transformer on an enlarged input for the whole schedule is too slow, so training proceeds
+in stages:
+\begin{enumerate}
+\item 80 epochs at $s = 1$ with batch size 2;
+\item 12 epochs at $s = 1.5$ (an effective patch of 10.7 pixels) with batch size 8 and half the
+learning rate;
+\item 6 further epochs at $s = 1.5$ with the learning rate halved again (optionally with
+pseudo-labels, Section~\ref{sec:selftraining});
+\item 6 epochs at $s = 2$ (an effective patch of 8 pixels) with batch size 4, as batch size 8 does not
+fit in 32\,GB; models that use pseudo-labels keep them in this stage.
+\end{enumerate}
+On one RTX 5090 the four stages take about 12 hours.
+
+\subsection{Self-training}
+\label{sec:selftraining}
+
+Following \citet{lee2013pseudolabel}, the stage-2 model predicts the unlabeled images with test-time
+augmentation; pixels whose averaged probability is at least 0.9 take the predicted class as their
+label and the remaining pixels are ignored. On validation this threshold keeps 94\% of the pixels,
+with an accuracy of 98.3\%. To measure the effect, the 800 validation images are treated in the same
+way as test images: their true labels never enter training and are used only for scoring. For the
+models trained on all images the pseudo-labels come from an ensemble of two models, which from S9
+onwards includes a model that was itself trained with pseudo-labels. No test label was used at any
+point and no test image was annotated by hand.
+
+\subsection{Inference and expected-IoU decoding}
+
+Test-time augmentation averages the probabilities of the image and its horizontal flip over three
+transformer input scales; only the semantic branch is rescaled, so the output stays at the native
+resolution.
+
+Because the metric is a per-image IoU, taking the most probable class at each pixel is not
+optimal~\citep{nowozin2014optimal}. For class $c$ with pixel probabilities $p_i$, the expected IoU of
+a predicted set $S$ is approximately
+\begin{equation}
+J(S) = \frac{\sum_{i\in S} p_i}{\sum_i p_i + \sum_{i\in S}(1-p_i)} ,
+\end{equation}
+and the marginal gain of adding pixel $i$ to $S$ is $\bigl(p_i(1+J)-J\bigr)/U$, where $U$ is the
+denominator. Starting from the arg-max, each pixel is reassigned to the class with the largest gain,
+for three iterations. Since this rule also predicts classes of low probability, a per-class gate
+allows a class only if its arg-max area reaches a threshold; the thresholds are tuned on the 800
+validation images and the gain is estimated by 2-fold cross-validation. The rule adds 0.0025 on validation and 0.0027 on the public leaderboard
+over the arg-max with the minimum-area rule.
+
+\section{Experimental Setup}
+
+\paragraph{Validation.} The training images are consecutive frames of a flight, so a random split
+places near-duplicates on both sides. We group every 20 consecutive frames into a block and assign the
+blocks to five folds; the fifth fold (800 images, 200 per weather condition) is the fixed validation
+set and the remaining 3200 images are used for training. The split was checked for leakage: validation
+frames at the edge of a block score the same as frames at its centre, and a regression of the score on
+the distance to the nearest training frame has a slope of $+0.0005$ per frame with a 95\% interval of
+$[-0.003, +0.004]$. Part of the validation set is also rendered with fixed synthetic dust and fog to
+estimate robustness to the unseen conditions.
+
+\paragraph{Noise and adoption threshold.} We take the run-to-run variation to be about $\pm0.003$;
+this is a working estimate and was not measured with a multi-seed study. Differences below that amount
+are reported as no visible difference. Changes to training were judged against a threshold of
+0.003--0.006 fixed before each run. Inference-time changes (test-time augmentation, decoding) cost no
+training and were kept on smaller gains estimated by cross-validation on the validation images;
+self-training was also kept on a gain within the noise ($+0.0025$) and is examined separately in
+Section~\ref{sec:notest}.
+
+\paragraph{Calibration against the leaderboard.} The first submission was made solely to measure the
+gap between validation and the public leaderboard ($0.749 \rightarrow 0.7097$, a gap of $-0.039$). The
+gap stayed between $-0.034$ and $-0.039$ for the four submissions whose model has a validation score of
+its own ($-0.031$ for S11, whose validation score comes from a rerun of the same design on the
+validation split), which allowed later leaderboard scores to be estimated before submitting. A
+label-free diagnostic suggests that the gap is not explained by image content: a regression from
+predicted-mask statistics to the per-image score, fitted on validation (cross-validated $R^2 = 0.38$),
+predicts 0.8188 for the test set against 0.8191 on validation.
+
+\paragraph{Final models.} All hyper-parameters, schedule lengths, test-time scales and decoding
+thresholds were fixed on the validation fold. The models used for the leaderboard were then retrained
+on all 4000 images with unchanged settings; they have no local validation score by construction. When
+the final models were trained, the batch-size-2 schedule had been validated up to the $1.5\times$
+stage; its $2\times$ stage, validated beforehand only on the batch-size-8 model (B14), was confirmed on
+the validation fold afterwards (B29).
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Controlled comparisons}
+
+Table~\ref{tab:main} lists the main experiments and Figure~\ref{fig:results} shows the earlier ones
+graphically; the complete record is in the repository.
+
+\begin{table}[t]
+\centering
+\caption{Validation score (800 images) of the main experiments. Unless noted, the batch size is 8; the
+$2\times$ stages and B12 use 4.
+``$\rightarrow$'' denotes fine-tuning from the model on its left.}
+\label{tab:main}
+\begin{tabular}{llcc}
+\toprule
+Id & Configuration & Epochs & Score \\
+\midrule
+B1 & ViT-B/16 + detail branch & 30 & 0.746 \\
+B5 & B1 + OHEM (hardest 25\% of the pixels) & 30 & 0.743 \\
+B8 & B1, doubled ViT learning rate, layer decay 0.9 & 30 & 0.752 \\
+B2 & B1, ViT input $1.5\times$ & 30 & 0.761 \\
+B4 & B1 + pretrained ConvNeXt-T detail branch & 30 & 0.760 \\
+B3 & ViT-L/16 & 30 & 0.764 \\
+\midrule
+B6 & ViT-B/16 & 80 & 0.784 \\
+B13 & B6 + random zoom & 80 & 0.780 \\
+B16 & B6, longer schedule & 120 & 0.794 \\
+B21 & B6, batch size 2 & 80 & 0.797 \\
+B10 & B6 $\rightarrow$ ViT input $1.5\times$ & 80 + 12 & 0.797 \\
+\midrule
+B9 & ViT-L/16 & 80 & 0.799 \\
+B11 & B9 $\rightarrow$ ViT input $1.5\times$ & 80 + 12 & 0.814 \\
+ & control: B11, 6 more epochs at $1.5\times$ & + 6 & 0.815 \\
+B14 & B11 $\rightarrow$ ViT input $2\times$ & + 6 & 0.820 \\
+P1 & B11 + self-training & + 6 & 0.818 \\
+B12 & B10 + full-resolution refinement head & + 3 & $+0.000$ \\
+\midrule
+B25 & ViT-L/16, batch size 2 & 80 & 0.815 \\
+B26 & B25 $\rightarrow$ ViT input $1.5\times$ & 80 + 12 & 0.830 \\
+B27 & as B26, fine-tuning at batch size 2 & 80 + 12 & 0.830 \\
+ & B26 + multi-scale TTA & & 0.833 \\
+ & B26 + multi-scale TTA + expected-IoU decoding & & 0.835 \\
+B29 & B26 $\rightarrow$ 6 epochs at $1.5\times$ $\rightarrow$ ViT input $2\times$, no pseudo-labels & + 12 & 0.834 \\
+ & B29 + multi-scale TTA + expected-IoU decoding & & \textbf{0.839} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{results_models.png}
+\caption{Validation score of the training runs up to B11 (ViT-L, 80 epochs with $1.5\times$ fine-tune), as plotted by
+the analysis code at that point of the project; the later runs are listed in Table~\ref{tab:main}.}
+\label{fig:results}
+\end{figure}
+
+\paragraph{Schedule length is the largest single factor.} Extending training from 30 to 80 epochs adds
+0.038 for ViT-B and 0.035 for ViT-L, more than the larger backbone ($+0.018$ at 30 epochs) or the
+enlarged input ($+0.015$). The ViT-L curve flattens only after epoch 60
+(Figure~\ref{fig:curves}).
+
+\paragraph{The number of updates matters more than the number of epochs.} At the same 80 epochs,
+reducing the batch size from 8 to 2, which quadruples the number of updates, raises ViT-B from 0.784 to
+0.797, matching 120 epochs at batch size 8 (0.794) in less time, and raises ViT-L from 0.799 to 0.815
+at 9\% more wall-clock time. The gain survives the $1.5\times$ fine-tune in full
+($0.814 \rightarrow 0.830$). Using batch size 2 in the fine-tuning stage as well makes no difference
+(0.830 against 0.830). A batch size of 1 was only 0.0025 better than 2 at 30 epochs and 17\% slower.
+
+\paragraph{Progressive enlargement helps and saturates near $2\times$.} Going from $1\times$ to
+$1.5\times$ adds 0.014 for ViT-B and 0.015 for ViT-L. Going from $1.5\times$ to $2\times$ adds a
+further 0.005 relative to a control that is fine-tuned for the same number of epochs at $1.5\times$.
+Multi-scale test-time augmentation adds only 0.001 to the $2\times$ model.
+
+\paragraph{Backbone size.} ViT-L is better than ViT-B by 0.015--0.019 at every stage.
+
+\paragraph{Ensembles need members of similar strength.} Two models of similar score gain
+0.003--0.007 when averaged; adding a model that is more than 0.01 weaker leaves the score unchanged or
+lowers it.
+
+\paragraph{What did not help.} OHEM, random zoom, a full-resolution refinement head trained on a
+frozen model and per-class logit offsets (tested only on the CPU probes) gave no gain. A pretrained
+ConvNeXt-T~\citep{liu2022convnext} detail branch gave 0.012--0.014 at about twice the training cost and
+lay on or slightly below the same fit-versus-generalisation line as longer training
+(Section~\ref{sec:gap}). Deepening the
+native-resolution path gave 0.003.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{vitl_b2_e80_f4_curves.png}
+\caption{Stage 1: 80 epochs, batch size 2.}
+\end{subfigure}\\[4pt]
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{vitl_b2_s15ft_f4_curves.png}
+\caption{Stage 2: 12 epochs at $1.5\times$.}
+\end{subfigure}
+\caption{Training curves of the final configuration on the validation split, written by the training
+script during the run.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Leaderboard}
+
+Table~\ref{tab:lb} lists the submissions. Retraining the fixed recipe on all 4000 images raised the
+public score from 0.7871 to 0.7952; the $2\times$ stage gave 0.7970; the batch-size change, worth
+$+0.016$ on validation, gave 0.8069 (the pseudo-labels of that model also came from a stronger
+ensemble); a second seed gave 0.8101; and adding the model trained without
+pseudo-labels gave 0.8121, the best score of the 72 teams on the final public leaderboard (the
+runner-up reached 0.8001). Two ensembles that mixed a strong model with a weaker one (S7, S9b) scored
+slightly below the strong model alone, as on validation.
+
+The public leaderboard is computed on 800 of the 1000 test images. The scores on the remaining 200
+images (the private split) were released after the competition closed and played no part in any
+decision. They are 0.009--0.014 lower than the public scores (0.027 for the first submission) and rank
+the twelve submissions in the same order except for S11, which falls below S9 and S9b. The final ensemble
+scores 0.8009 on the private split.
+
+\begin{table}[t]
+\centering
+\caption{Leaderboard submissions. Models trained on all images have no validation score. The private
+scores (200 test images) became available only after the competition had closed. $^{\ddagger}$Validation
+score of the same design trained on the validation split (B29); the submitted model was trained on all
+images.}
+\label{tab:lb}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llccc}
+\toprule
+Id & Model & Validation & Public LB & Private LB \\
+\midrule
+S1 & B1, flip TTA, minimum-area rule & 0.749 & 0.7097 & 0.6830 \\
+S4 & B11, multi-scale TTA, minimum-area rule & 0.818 & 0.7818 & 0.7679 \\
+S5 & P1 (B11 + self-training), same decoding & 0.819 & 0.7843 & 0.7749 \\
+S5e & P1, multi-scale TTA, expected-IoU decoding & 0.821 & 0.7871 & 0.7771 \\
+S6 & recipe of S5e trained on all 4000 images & -- & 0.7952 & 0.7860 \\
+S7 & S6 model + S5e model & -- & 0.7948 & 0.7846 \\
+S8 & S6 model $\rightarrow$ ViT input $2\times$ & -- & 0.7970 & 0.7874 \\
+S9 & as S8 with stage 1 at batch size 2 & -- & 0.8069 & 0.7979 \\
+S9b & S9 model + S8 model & -- & 0.8058 & 0.7964 \\
+S10 & S9 model + a second seed & -- & 0.8101 & 0.8007 \\
+S11 & S9 pipeline without pseudo-labels & 0.839$^{\ddagger}$ & 0.8081 & 0.7959 \\
+S12 & S10 models + S11 model & -- & \textbf{0.8121} & \textbf{0.8009} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation: no pseudo-labels}
+\label{sec:notest}
+
+Self-training uses the test images, without labels. Table~\ref{tab:notest} isolates its contribution.
+On the earlier pipeline (B11) it added 0.0025 on validation, against a control fine-tuned equally long
+without pseudo-labels, and 0.0025 on the leaderboard; the gain came from fewer false alarms (0.025
+$\rightarrow$ 0.011) while the IoU-when-present did not change. On the final pipeline the model
+trained without pseudo-labels (S11, 0.8081) is not worse than the one trained with them (S9,
+0.8069) on the public leaderboard, and is 0.002 lower on the private split (0.7959 against 0.7979).
+Differences of 0.001--0.002 with opposite signs are below the run-to-run noise, so the conclusion is
+that self-training has no visible effect on the final pipeline, not that removing it helps. The score of
+the method comes from the backbone, the resolution and the amount of training, and does not depend on
+training on the test images. S11 also uses a decoding gate tuned with a model that never saw
+pseudo-labels; the two gates differ by 0.0007 on validation. The test images still enter S11 in one
+place: the airlight and the range of $\beta$ of the synthetic haze are fitted to the global statistics
+of the dust and fog test images.
+
+The validation score of 0.839 for S11 was obtained by rerunning the same design on the validation
+split (3200 training images). The six additional epochs at $1.5\times$ changed almost nothing
+($0.8297 \rightarrow 0.8301$), the $2\times$ stage reached 0.8341, and test-time augmentation with
+expected-IoU decoding gave 0.8386: the gain of the last two stages comes from the resolution, not from
+the extra training. The pseudo-label variant of the last two stages was not rerun on this split, so
+on the final pipeline the comparison with and without pseudo-labels rests on the leaderboard pairs alone.
+
+\begin{table}[t]
+\centering
+\caption{Contribution of pseudo-labels on the unlabeled test images. $^{\ddagger}$As in
+Table~\ref{tab:lb}.}
+\label{tab:notest}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{5.6cm}cccc}
+\toprule
+Configuration & Pseudo-labels & Validation & Public LB & Private LB \\
+\midrule
+B11 + TTA + minimum-area rule (S4) & no & 0.818 & 0.7818 & 0.7679 \\
+\quad + 6 epochs with pseudo-labels (S5) & yes & 0.819 & 0.7843 & 0.7749 \\
+Single-scale control: 6 more epochs without / with pseudo-labels & no / yes & 0.8149 / 0.8174 & -- & -- \\
+\midrule
+Final pipeline, single model (S9) & yes & -- & 0.8069 & 0.7979 \\
+Final pipeline without pseudo-labels (S11) & no & 0.839$^{\ddagger}$ & 0.8081 & 0.7959 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness to dust and fog}
+
+On the synthetic-haze validation set the score of B11 drops by 2.4\% (dust) and 5.0\% (fog) relative to
+clean images. The main model was never trained without haze augmentation; in a planning-stage probe on
+frozen DINOv2 features the drops were 6.9\% and 10.1\% without the augmentation and 2.8\% and 5.8\%
+with it. A label-free confidence statistic computed on the real dust and fog test images is close
+to that of the synthetic versions, which suggests that the synthetic haze is a reasonable proxy.
+
+\section{Error Analysis}
+\label{sec:analysis}
+
+\subsection{Where the error is}
+
+Figure~\ref{fig:size} shows the loss by object size for B11: it is spread over all sizes, and objects
+smaller than 50 pixels, mostly fragments of occluded objects, have an IoU of only 0.06.
+Table~\ref{tab:regions} splits every image into three regions according to the ground truth. Two
+thirds of all wrong pixels lie in \emph{speckle} regions, where foliage and the class behind it
+alternate pixel by pixel; these regions cover 14.5\% of the image area. Correcting only the speckle
+regions would raise the score to 0.941.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{error_by_size.png}
+\caption{Score lost per group of ground-truth object area (B11).}
+\label{fig:size}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Errors of B11 by region type.}
+\label{tab:regions}
+\begin{tabular}{lcccc}
+\toprule
+Region & \shortstack{Pixel\\share} & \shortstack{Pixel\\error rate} & \shortstack{Share of\\all errors} & \shortstack{Score if only this\\region is fixed} \\
+\midrule
+Speckle & 14.5\% & 12.9\% & 65.5\% & 0.941 \\
+Within 2 px of an ordinary boundary & 14.7\% & 5.2\% & 24.0\% & 0.851 \\
+Interior & 70.8\% & 1.7\% & 10.5\% & 0.827 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Is the speckle error irreducible?}
+
+On images the model was trained on, the speckle error rate is still 11.2\%, against 2.9\% in the
+boundary band and 0.1\% in the interior, and a refinement head trained on a frozen model did not move it. Our first
+interpretation was that these pixels cannot be determined from a single image. That interpretation
+was an inference rather than a measurement, so we tested it directly (Table~\ref{tab:speckle}).
+
+\begin{table}[t]
+\centering
+\caption{Tests of the hypothesis that speckle errors are irreducible.}
+\label{tab:speckle}
+\begin{tabularx}{\linewidth}{p{4.1cm}X}
+\toprule
+Question & Result \\
+\midrule
+Are the labels noise? & No. In pairs of nearly static consecutive frames (camera motion of 0.3--0.45
+pixels), only 2--4\% of the speckle pixels whose colour did not change have a different label; the
+misalignment between image and mask is below 0.02 pixels. \\
+Can the model represent them? & Yes. Overfitting the whole model on four images reduces their
+speckle error from 11.0\% to 0.8\%, while unseen images degrade from 8.2\% to 18.6\%. \\
+Do neighbouring frames help? & No. After alignment, the \emph{ground truth} of the neighbouring frame
+agrees with the speckle labels of the current frame at a rate of only 0.57, below the 0.87 of the
+model itself; the arrangement changes completely with the viewpoint. \\
+Which features carry the information? & Almost entirely the stride-1 convolutional features fused in
+the last decoder step: an MLP probe reaches a speckle accuracy of 0.75 before and 0.87 after they are
+added; the ViT features alone reach 0.61. \\
+Is the error rate fixed? & No. The rate of ``right class, wrong position'' errors falls with training
+and resolution: 14.8\% (B1), 12.2\% (B6), 11.3\% (B11), 11.0\% (B14), 10.4\% (B26). \\
+Does post-hoc refinement help? & No. Neither a full-resolution refinement head nor a local colour
+model built from the model's own probabilities changes the score. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The labels are a deterministic function of the image and the network can represent them; what is
+missing is fitting. This reclassification of the error from ``irreducible'' to ``underfitted'' changed
+the direction of the remaining work from post-processing to the amount and resolution of training, and
+led to the batch-size experiments of Section~\ref{sec:results}.
+
+\subsection{Underfitting and the generalisation gap are separate problems}
+\label{sec:gap}
+
+For ViT-B trained for 80 epochs at batch size 2, the score is 0.876 on images seen in training and
+0.797 on validation (Table~\ref{tab:gap}). The gap is spread over all classes and object sizes rather than concentrated in a few.
+The loss therefore has two distinct sources: 0.124 is lost even on training images (speckle
+arrangement and tiny objects, i.e.\ underfitting), and a further 0.079 is lost on unseen images in
+every class (generalisation). Methods that only increase fitting (longer training, smaller batches,
+learning-rate changes) all fall on a single line of slope about 0.6 in the plane of training-image
+score against validation score; extrapolating that line does not reach a validation score of 0.90.
+Among the changes that raise the validation score, only a larger backbone and a higher input
+resolution lie above it; random zoom also lies above the line, but by lowering the score on training
+images.
+
+\begin{table}[t]
+\centering
+\caption{Decomposition of the lost score on training images and on validation (ViT-B, batch size 2,
+80 epochs).}
+\label{tab:gap}
+\begin{tabular}{lccc}
+\toprule
+Source of loss & Training images & Validation & Gap \\
+\midrule
+False alarm (class absent but predicted) & 0.000 & 0.010 & 0.010 \\
+Complete miss (class present, nothing predicted) & 0.023 & 0.055 & 0.032 \\
+Found, but IoU below 1 & 0.101 & 0.139 & 0.037 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Typical confusions}
+
+The following figures are computed from the validation confusion matrices of the final single model
+(B29). Class~15, a specific-object class, is confused with the generic class of the same appearance:
+35\% of its pixels are predicted as class~0, and these errors affect whole regions. Class~14 fails
+differently: 93\% of its pixels are correct, but its IoU is below 0.1 in 80 of the 291 validation
+images that contain it, mostly small or partly hidden instances. The mean IoU when present is 0.50 for
+class~14 and 0.58 for class~15. Among all wrong pixels, exchanges between class~1, which covers most
+tree foliage, and classes 5, 3 and 7 account for 29\%, 12\% and 9\%, followed by classes 0 and 15 with
+8\%. A class that is present is missed entirely in 4.4\% of the cells. Figure~\ref{fig:errors} shows
+examples for an earlier model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{error_examples.png}
+\caption{Validation examples: image, ground truth, prediction and wrong pixels (B11).}
+\label{fig:errors}
+\end{figure}
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{One dataset, not public.} All results are on a single synthetic dataset from a private
+competition; the findings about schedule, batch size and resolution may not transfer unchanged to
+other data.
+\item \textbf{One validation fold.} Comparisons use a single fold and, for most configurations, a
+single run. The run-to-run variation is estimated at about $\pm0.003$; it was not measured with a
+systematic multi-seed study, and differences of that size are not claimed as effects.
+\item \textbf{Small test splits.} The public leaderboard uses 800 test images and the private split
+200, and only our own private scores are known. The models submitted from S6 onwards (one member of
+S7 excepted) were trained on all images and have no local validation score of their own.
+\item \textbf{Cost.} One model takes about 12 GPU-hours and the three models of the final ensemble
+about 27, not counting roughly 20 GPU-hours for the earlier models that supplied the pseudo-labels and
+the decoding gate. Inference with a two-model ensemble and test-time augmentation takes about 25
+minutes for the 1000 test images.
+\item \textbf{Open problems.} The speckle regions remain underfitted (about 10\% pixel error on
+training images), classes 14 and 15 stay at an IoU of 0.50 and 0.58, and no route to
+substantially higher scores was supported by measurement. Candidates that were not tested for lack of
+time are a ViT-H+ backbone (which fits in memory at batch size 2 at 2.2 times the cost per iteration),
+flips combined with $90^\circ$ rotations, and random zoom under the batch-size-2 schedule.
+\end{itemize}
+
+\section{Conclusion}
+
+For a metric that averages IoU over image--class pairs, the design of a segmentation model follows
+largely from measuring the metric and the data first: the output must be exact at the native
+resolution, false alarms must be penalised by the loss, and the semantic branch must see the entire
+scene. A plain self-supervised ViT fused with a small native-resolution convolutional pathway satisfies
+these constraints. Beyond the architecture, the largest gains came from the amount of optimisation
+(number of updates and schedule length) and from the input scale of the transformer, while several
+popular additions gave nothing measurable. The remaining error is concentrated in pixel-level speckle
+that is learnable in principle but not yet learned, which we regard as the most promising direction
+for further work.
+
+\paragraph{Reproducibility.} Code, logs, the record of every experiment and of every submission, and
+the commands that rebuild the final submission are available in the accompanying repository. All
+figures in this report are produced by that code.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
