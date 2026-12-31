@@ -107,7 +107,7 @@
   "tag": "sub11_vitl_b2_notest-lb0.80810",
   "csv_sha256": "d01c8cc91545d2b3532d2f8b4414cce9136f298542c16064956fa990815e30c3",
   "release_dir": "releases/sub11_vitl_b2_notest",
-  "note": "S11 (ablation, no test images at any step): the S9 pipeline without pseudo-labels. Stages 1 and 2 are the S9 checkpoints (trained on the 4000 labelled images only); then 6 epochs at 1.5x and 6 epochs at 2.0x (batch 4) on the labelled images only. Flip + multi-scale ViT TTA (1.0 / 1.15 / 1.3) + expected-IoU decoding with the class gate tuned on the validation fold of a model that never saw test images (runs/vitl_b2_s15ft_ms_f4/eiou_gate.json)."
+  "note": "S11 (ablation, no pseudo-labels, no test image in any training step): the S9 pipeline without pseudo-labels. Stages 1 and 2 are the S9 checkpoints (trained on the 4000 labelled images only); then 6 epochs at 1.5x and 6 epochs at 2.0x (batch 4) on the labelled images only. Flip + multi-scale ViT TTA (1.0 / 1.15 / 1.3) + expected-IoU decoding with the class gate tuned on the validation fold of a model that never saw test images (runs/vitl_b2_s15ft_ms_f4/eiou_gate.json)."
  },
  "sub12_ens_m_m2_nopl": {
   "lb_public": 0.8121,

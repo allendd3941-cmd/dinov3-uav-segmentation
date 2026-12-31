@@ -7,6 +7,9 @@ The settings and results of all experiments are recorded here, in the order in w
 > "The report" refers to the course report whose content is now in `paper/`. Log and figure names point to
 > `logs/` and `fig/`; paths under `runs/`, `releases/` and `submissions/` are local outputs (weights, caches,
 > submission files) that are not part of the repository. Commit ids refer to the private development history.
+> "No test images" in the records of the S11 branch (B28, B29, S11) means that no pseudo-labels are used and no
+> test image enters training. The dust / fog synthesis, shared by all GPU runs, takes its parameters from
+> label-free image statistics of the test set (`code/fog_aug.py`; see the paper).
 
 - **comp mIoU**: a local reproduction of the competition score (`code/metric.py`) - one IoU is computed for each image and each class, 1.0 is recorded when neither the GT nor the prediction contains the class, and the mean is then taken over "image × class".
 - **min-area rule**: per-class post-processing (`code/postprocess.py`): a class whose predicted area in an image is below a per-class threshold, tuned by 2-fold cross-validation, is removed from that image and its pixels take the nearest remaining label. It suppresses false alarms.

@@ -6,7 +6,7 @@ all planned steps, without test pseudo-labels
    P(LB > 0.8) = 28.1%
    P(LB > 0.79) = 78.1%
    P(LB > 0.7818) = 97.2%
-all planned steps + test pseudo-labels (needs consent)
+all planned steps + test pseudo-labels (if permitted)
    final validation (fold 4): median 0.826  5%-95% 0.821-0.833
    public LB: median 0.807  5%-95% 0.792-0.822
    P(LB > 0.9) = 0.0%

@@ -45,7 +45,7 @@ def simulate(params, seed=0, skip=()):
 def main():
     params = json.load(open("plan/mc_params_exec.json"))
     os.makedirs("fig", exist_ok=True)
-    scenarios = [("all planned steps, without test pseudo-labels", ("pseudo_labels",)), ("all planned steps + test pseudo-labels (needs consent)", ())]
+    scenarios = [("all planned steps, without test pseudo-labels", ("pseudo_labels",)), ("all planned steps + test pseudo-labels (if permitted)", ())]
     out = {}
     for label, skip in scenarios:
         v, lb = simulate(params, skip=skip)

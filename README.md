@@ -75,7 +75,7 @@ instead of arg-max at test time.
 
 Things that did not help are recorded with the same care: OHEM, random-zoom augmentation, a
 full-resolution refinement head, a pretrained ConvNeXt detail branch (small gain at about twice the cost),
-ensembles with weaker members, and — on the final pipeline — self-training on the unlabeled test images
+ensembles with weaker members, and, on the final pipeline, self-training on the unlabeled test images
 (0.8069 with, 0.8081 without; the difference is below the noise).
 
 **An error analysis that corrected an earlier conclusion.** Two thirds of the remaining error sits in
